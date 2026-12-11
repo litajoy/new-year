@@ -1,0 +1,17 @@
+{
+    "legacy_addon_id": "",
+    "title": "New Year Theme",
+    "description": "Seasonal decorations that work on top of any style: a festive greeting banner, a string of twinkling lights along the top of the page and gently falling snow. Disable the add-on after the holidays to remove everything.",
+    "version_id": 1000070,
+    "version_string": "1.0.0",
+    "dev": "",
+    "dev_url": "",
+    "faq_url": "",
+    "support_url": "",
+    "extra_urls": [],
+    "require": {
+        "XF": [2030070, "XenForo 2.3.0+"],
+        "php": ["7.2.0", "PHP 7.2.0+"]
+    },
+    "icon": "fa-snowflake"
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template_modifications>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="nyt_page_container" description="New Year theme: decorations" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[</body>]]></find>
+    <replace><![CDATA[<xf:include template="nyt_decorations" />
+$0]]></replace>
+  </modification>
+</template_modifications>

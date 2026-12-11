@@ -1,0 +1,23 @@
+<?php
+return [
+	'option_group.newYearTheme' => 'New Year theme',
+	'option_group_description.newYearTheme' => 'Holiday greeting, twinkling lights and falling snow. Disable the add-on to remove everything at once.',
+	'option.nytShowBanner' => 'Show greeting banner',
+	'option_explain.nytShowBanner' => 'A festive banner at the top of every page. Visitors can close it, and it comes back when the greeting text changes.',
+	'option.nytGreeting' => 'Greeting (December)',
+	'option_explain.nytGreeting' => 'Shown until 31 December.',
+	'option.nytGreetingAfter' => 'Greeting (January)',
+	'option_explain.nytGreetingAfter' => 'Shown automatically from 1 January. Leave empty to keep the December greeting.',
+	'option.nytSubtitle' => 'Small line under the greeting',
+	'option_explain.nytSubtitle' => 'Optional. Leave empty to hide it.',
+	'option.nytShowGarland' => 'Show string of lights',
+	'option_explain.nytShowGarland' => 'Twinkling coloured lights along the top of the page.',
+	'option.nytShowSnow' => 'Show falling snow',
+	'option_explain.nytShowSnow' => 'Visitors can switch snow off with the snowflake button on the banner. Snow is off by default for visitors who asked their device to reduce motion.',
+	'option.nytSnowflakes' => 'Number of snowflakes',
+	'option_explain.nytSnowflakes' => 'For a wide screen. Fewer flakes are used on phones.',
+	'option.nytEndDate' => 'Hide decorations after',
+	'option_explain.nytEndDate' => 'Date in the form YYYY-MM-DD. After this day the decorations disappear on their own. Leave empty to keep them until you disable the add-on.',
+	'nyt_toggle_snow' => 'Snow on or off',
+	'nyt_hide_greeting' => 'Hide greeting',
+];

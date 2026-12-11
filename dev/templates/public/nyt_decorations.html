@@ -1,0 +1,209 @@
+<xf:if is="$xf.options.nytShowBanner OR $xf.options.nytShowGarland OR $xf.options.nytShowSnow">
+<xf:css src="nyt_theme.less" />
+<div id="nytRoot" class="nyt-root" hidden
+	data-banner="{{ $xf.options.nytShowBanner ? 1 : 0 }}"
+	data-garland="{{ $xf.options.nytShowGarland ? 1 : 0 }}"
+	data-snow="{{ $xf.options.nytShowSnow ? 1 : 0 }}"
+	data-flakes="{$xf.options.nytSnowflakes}"
+	data-greeting-after="{$xf.options.nytGreetingAfter}"
+	data-until="{$xf.options.nytEndDate}">
+	<div class="nyt-banner" role="note">
+		<span class="nyt-orn nyt-orn--left" aria-hidden="true">
+			<svg viewBox="0 0 40 72" width="34" height="62">
+				<defs><radialGradient id="nytBallGold" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#fff6d0"/><stop offset=".35" stop-color="#e8c25a"/><stop offset="1" stop-color="#8a6516"/></radialGradient></defs>
+				<line x1="20" y1="0" x2="20" y2="30" stroke="#c9a54a" stroke-width="1"/>
+				<rect x="16" y="28" width="8" height="6" rx="1.5" fill="#c9a54a"/>
+				<circle cx="20" cy="50" r="17" fill="url(#nytBallGold)"/>
+				<path d="M5 46 Q20 54 35 46" stroke="#fff3c4" stroke-opacity=".55" stroke-width="1.2" fill="none"/>
+				<path d="M4 53 Q20 61 36 53" stroke="#7a5a12" stroke-opacity=".5" stroke-width="1" fill="none"/>
+			</svg>
+		</span>
+		<div class="nyt-banner-text">
+			<div class="nyt-banner-title">{$xf.options.nytGreeting}</div>
+			<xf:if is="$xf.options.nytSubtitle">
+				<div class="nyt-banner-sub">{$xf.options.nytSubtitle}</div>
+			</xf:if>
+		</div>
+		<span class="nyt-orn nyt-orn--right" aria-hidden="true">
+			<svg viewBox="0 0 40 72" width="34" height="62">
+				<defs><radialGradient id="nytBallRed" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ffd0d0"/><stop offset=".35" stop-color="#c0283a"/><stop offset="1" stop-color="#5a0d18"/></radialGradient></defs>
+				<line x1="20" y1="0" x2="20" y2="22" stroke="#c9a54a" stroke-width="1"/>
+				<rect x="16" y="20" width="8" height="6" rx="1.5" fill="#c9a54a"/>
+				<circle cx="20" cy="42" r="17" fill="url(#nytBallRed)"/>
+				<path d="M20 30 l2.4 6.6 7 .2 -5.5 4.3 2 6.7 -5.9 -4 -5.9 4 2 -6.7 -5.5 -4.3 7 -.2z" fill="#f3d27a" fill-opacity=".9"/>
+			</svg>
+		</span>
+		<div class="nyt-tools">
+			<xf:if is="$xf.options.nytShowSnow">
+				<button type="button" class="nyt-btn nyt-btn--snow" title="{{ phrase('nyt_toggle_snow')|for_attr }}" aria-label="{{ phrase('nyt_toggle_snow')|for_attr }}" aria-pressed="true">
+					<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3 10.2l3.4-.9-.9-3.4M21 13.8l-3.4.9.9 3.4M3 13.8l3.4.9-.9 3.4M21 10.2l-3.4-.9.9-3.4"/></g></svg>
+				</button>
+			</xf:if>
+			<button type="button" class="nyt-btn nyt-btn--close" title="{{ phrase('nyt_hide_greeting')|for_attr }}" aria-label="{{ phrase('nyt_hide_greeting')|for_attr }}">
+				<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+			</button>
+		</div>
+	</div>
+</div>
+<script>
+(function () {
+	var root = document.getElementById('nytRoot');
+	if (!root || root.getAttribute('data-ready')) { return; }
+	root.setAttribute('data-ready', '1');
+
+	var d = root.dataset, now = new Date(), html = document.documentElement, body = document.body;
+
+	if (d.until) {
+		var p = d.until.split('-');
+		if (p.length === 3) {
+			var until = new Date(+p[0], +p[1] - 1, +p[2], 23, 59, 59);
+			if (!isNaN(until.getTime()) && now > until) { root.parentNode.removeChild(root); return; }
+		}
+	}
+
+	var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+	function getPref(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+	function setPref(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+
+	/* Snow */
+	var snow = null;
+	function startSnow() {
+		if (snow) { return; }
+		var canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+		if (!ctx) { return; }
+		canvas.className = 'nyt-snow';
+		canvas.setAttribute('aria-hidden', 'true');
+		body.appendChild(canvas);
+
+		var color = '255,255,255';
+		var bg = window.getComputedStyle(body).backgroundColor;
+		var m = bg && bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);
+		if (m && (m[4] === undefined || +m[4] > 0.5) && (0.299 * m[1] + 0.587 * m[2] + 0.114 * m[3]) > 160) {
+			color = '150,182,222';
+		}
+
+		var w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), flakes = [], raf = 0, last = 0;
+		var target = Math.max(10, parseInt(d.flakes, 10) || 60);
+
+		function makeFlake(randomY) {
+			var r = 0.8 + Math.pow(Math.random(), 2) * 2.6;
+			return {
+				x: Math.random() * w,
+				y: randomY ? Math.random() * h : -5,
+				r: r,
+				vy: 18 + r * 14 + Math.random() * 10,
+				amp: 8 + Math.random() * 22,
+				freq: 0.3 + Math.random() * 0.6,
+				phase: Math.random() * 6.28,
+				a: 0.35 + Math.random() * 0.5
+			};
+		}
+		function resize() {
+			w = window.innerWidth; h = window.innerHeight;
+			canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+			canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+			var n = Math.max(10, Math.round(target * Math.min(1, w / 1400)));
+			while (flakes.length < n) { flakes.push(makeFlake(true)); }
+			flakes.length = n;
+		}
+		function frame(t) {
+			raf = window.requestAnimationFrame(frame);
+			var dt = last ? Math.min((t - last) / 1000, 0.1) : 0;
+			last = t;
+			ctx.clearRect(0, 0, w, h);
+			for (var i = 0; i < flakes.length; i++) {
+				var f = flakes[i];
+				f.y += f.vy * dt;
+				if (f.y > h + 5) { flakes[i] = f = makeFlake(false); }
+				var x = f.x + Math.sin(t / 1000 * f.freq + f.phase) * f.amp;
+				ctx.beginPath();
+				ctx.fillStyle = 'rgba(' + color + ',' + f.a + ')';
+				ctx.arc(x, f.y, f.r, 0, 6.2832);
+				ctx.fill();
+			}
+		}
+		resize();
+		window.addEventListener('resize', resize);
+		raf = window.requestAnimationFrame(frame);
+		snow = {
+			stop: function () {
+				window.cancelAnimationFrame(raf);
+				window.removeEventListener('resize', resize);
+				if (canvas.parentNode) { canvas.parentNode.removeChild(canvas); }
+				snow = null;
+			}
+		};
+	}
+
+	var snowAllowed = d.snow === '1';
+	var snowPref = getPref('nytSnow');
+	var snowOn = snowAllowed && (snowPref ? snowPref === 'on' : !reduceMotion);
+	if (snowOn) { startSnow(); }
+
+	/* Lights */
+	if (d.garland === '1') {
+		var header = document.querySelector('.p-header');
+		var host = header && header.offsetHeight > 30 ? header : body;
+		var garland = document.createElement('div');
+		garland.className = 'nyt-garland';
+		garland.setAttribute('aria-hidden', 'true');
+		host.insertBefore(garland, host.firstChild);
+		html.className += host === body ? ' nyt-garland-top' : ' nyt-garland-header';
+
+		var lastW = 0;
+		var buildLights = function () {
+			var cw = garland.clientWidth || html.clientWidth;
+			if (Math.abs(cw - lastW) < 2) { return; }
+			lastW = cw;
+			var sp = cw < 600 ? 44 : 58;
+			garland.style.setProperty('--nyt-sp', sp + 'px');
+			garland.innerHTML = '';
+			var count = Math.ceil(cw / sp);
+			for (var i = 0; i < count; i++) {
+				var b = document.createElement('i');
+				b.className = 'nyt-bulb nyt-bulb--' + (i % 5) + (i % 2 ? ' nyt-bulb--tilt' : '');
+				b.style.left = (sp / 2 + i * sp) + 'px';
+				b.style.animationDelay = (-Math.random() * 5).toFixed(2) + 's';
+				b.style.animationDuration = (2.6 + Math.random() * 2.8).toFixed(2) + 's';
+				garland.appendChild(b);
+			}
+		};
+		buildLights();
+		var rt;
+		window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(buildLights, 150); });
+	}
+
+	/* Greeting */
+	if (d.banner === '1') {
+		var banner = root.querySelector('.nyt-banner');
+		var title = banner.querySelector('.nyt-banner-title');
+		if (now.getMonth() === 0 && d.greetingAfter) { title.textContent = d.greetingAfter; }
+		var key = title.textContent.replace(/\s+/g, ' ').trim();
+
+		if (getPref('nytBannerClosed') !== key) {
+			var inner = document.querySelector('.p-body-inner');
+			if (inner) { inner.insertBefore(banner, inner.firstChild); }
+			else { body.insertBefore(banner, body.firstChild); }
+
+			banner.querySelector('.nyt-btn--close').addEventListener('click', function () {
+				setPref('nytBannerClosed', key);
+				banner.className += ' nyt-banner--closing';
+				setTimeout(function () { if (banner.parentNode) { banner.parentNode.removeChild(banner); } }, reduceMotion ? 0 : 350);
+			});
+
+			var snowBtn = banner.querySelector('.nyt-btn--snow');
+			if (snowBtn) {
+				snowBtn.setAttribute('aria-pressed', snowOn ? 'true' : 'false');
+				snowBtn.addEventListener('click', function () {
+					snowOn = !snowOn;
+					setPref('nytSnow', snowOn ? 'on' : 'off');
+					snowBtn.setAttribute('aria-pressed', snowOn ? 'true' : 'false');
+					if (snowOn) { startSnow(); } else if (snow) { snow.stop(); }
+				});
+			}
+		}
+	}
+})();
+</script>
+</xf:if>

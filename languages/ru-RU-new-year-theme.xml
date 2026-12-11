@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<language title="Русский" language_code="ru-RU" text_direction="LTR" export_version="2">
+  <phrase title="nyt_hide_greeting" addon_id="NewYearTheme" version_id="1000070" version_string="1.0.0"><![CDATA[Скрыть поздравление]]></phrase>
+  <phrase title="nyt_toggle_snow" addon_id="NewYearTheme" version_id="1000070" version_string="1.0.0"><![CDATA[Включить или выключить снег]]></phrase>
+  <phrase title="option.nytEndDate" addon_id="NewYearTheme" version_id="1000070" version_string="1.0.0"><![CDATA[Скрыть оформление после]]></phrase>
+  <phrase title="option.nytGreeting" addon_id="NewYearTheme" version_id="1000070" version_string="1.0.0"><![CDATA[Поздравление (декабрь)]]></phrase>
+  <phrase title="option.nytGreetingAfter" addon_id="NewYearTheme" version_id="1000070" version_string="1.0.0"><![CDATA[Поздравление (январь)]]></phrase>
+  <phrase title="option.nytShowBanner" addon_id="NewYearTheme" version_id="1000070" version_string="1.0.0"><![CDATA[Показывать поздравление]]></phrase>
+  <phrase title="option.nytShowGarland" addon_id="NewYearTheme" version_id="1000070" version_string="1.0.0"><![CDATA[Показывать гирлянду]]></phrase>
+  <phrase title="option.nytShowSnow" addon_id="NewYearTheme" version_id="1000070" version_string="1.0.0"><![CDATA[Показывать падающий снег]]></phrase>
+  <phrase title="option.nytSnowflakes" addon_id="NewYearTheme" version_id="1000070" version_string="1.0.0"><![CDATA[Количество снежинок]]></phrase>
+  <phrase title="option.nytSubtitle" addon_id="NewYearTheme" version_id="1000070" version_string="1.0.0"><![CDATA[Строка под поздравлением]]></phrase>
+  <phrase title="option_explain.nytEndDate" addon_id="NewYearTheme" version_id="1000070" version_string="1.0.0"><![CDATA[Дата в формате ГГГГ-ММ-ДД. После этого дня оформление исчезнет само. Оставьте пустым, чтобы оставить его до отключения дополнения.]]></phrase>
+  <phrase title="option_explain.nytGreeting" addon_id="NewYearTheme" version_id="1000070" version_string="1.0.0"><![CDATA[Показывается до 31 декабря.]]></phrase>
+  <phrase title="option_explain.nytGreetingAfter" addon_id="NewYearTheme" version_id="1000070" version_string="1.0.0"><![CDATA[Показывается автоматически с 1 января. Оставьте пустым, чтобы сохранить декабрьское поздравление.]]></phrase>
+  <phrase title="option_explain.nytShowBanner" addon_id="NewYearTheme" version_id="1000070" version_string="1.0.0"><![CDATA[Праздничный баннер вверху каждой страницы. Посетители могут его закрыть; он появится снова, если изменить текст поздравления.]]></phrase>
+  <phrase title="option_explain.nytShowGarland" addon_id="NewYearTheme" version_id="1000070" version_string="1.0.0"><![CDATA[Мерцающие разноцветные огоньки вдоль верха страницы.]]></phrase>
+  <phrase title="option_explain.nytShowSnow" addon_id="NewYearTheme" version_id="1000070" version_string="1.0.0"><![CDATA[Посетители могут выключить снег кнопкой-снежинкой на баннере. Для тех, кто включил на устройстве «уменьшение движения», снег по умолчанию выключен.]]></phrase>
+  <phrase title="option_explain.nytSnowflakes" addon_id="NewYearTheme" version_id="1000070" version_string="1.0.0"><![CDATA[Для широкого экрана. На телефонах снежинок меньше.]]></phrase>
+  <phrase title="option_explain.nytSubtitle" addon_id="NewYearTheme" version_id="1000070" version_string="1.0.0"><![CDATA[Необязательно. Оставьте пустым, чтобы скрыть.]]></phrase>
+  <phrase title="option_group.newYearTheme" addon_id="NewYearTheme" version_id="1000070" version_string="1.0.0"><![CDATA[Новогоднее оформление]]></phrase>
+  <phrase title="option_group_description.newYearTheme" addon_id="NewYearTheme" version_id="1000070" version_string="1.0.0"><![CDATA[Праздничное поздравление, мерцающая гирлянда и падающий снег. Отключите дополнение, чтобы убрать всё сразу.]]></phrase>
+</language>
