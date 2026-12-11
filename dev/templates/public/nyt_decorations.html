@@ -8,7 +8,7 @@
 	data-garland="{{ $xf.options.nytShowGarland ? 1 : 0 }}"
 	data-snow="{{ $xf.options.nytShowSnow ? 1 : 0 }}"
 	data-flakes="{$xf.options.nytSnowflakes}"
-	data-until="{$xf.options.nytEndDate}"></div>
+	data-until="{$xf.options.nytEndDate}"><xf:if is="$xf.options.nytShowHeaderImage AND $xf.options.nytHeaderTitle"><div class="nyt-title">{$xf.options.nytHeaderTitle}</div></xf:if></div>
 <script>
 (function () {
 	var root = document.getElementById('nytRoot');
@@ -27,6 +27,14 @@
 
 	var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 	var SVGNS = 'http://www.w3.org/2000/svg';
+
+	/* Gold title on the header */
+	var title = root.querySelector('.nyt-title');
+	var header = document.querySelector('.p-header');
+	if (title && header) {
+		header.appendChild(title);
+		html.className += ' nyt-has-title';
+	}
 
 	/* String of lights */
 	if (d.garland === '1') {

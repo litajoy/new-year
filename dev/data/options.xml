@@ -4,6 +4,10 @@
     <default_value>1</default_value>
     <relation group_id="newYearTheme" display_order="10"/>
   </option>
+  <option option_id="nytHeaderTitle" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>Форум по Лечебному Голоданию</default_value>
+    <relation group_id="newYearTheme" display_order="15"/>
+  </option>
   <option option_id="nytShowGarland" edit_format="onoff" data_type="boolean" advanced="0">
     <default_value>1</default_value>
     <relation group_id="newYearTheme" display_order="20"/>

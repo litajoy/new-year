@@ -2,7 +2,7 @@
 
 Seasonal decorations that sit on top of whatever style the forum already uses:
 
-- a picture of Christmas lights as the header background
+- a picture of Christmas lights as the header background, with the forum title in soft shiny gold
 - a draped string of twinkling lights under the navigation bar
 - tiny snowflakes gently falling and turning
 
@@ -25,6 +25,7 @@ The header picture is a seamless strip made from a stock image (Freepik, "realis
 | Option | Default |
 | --- | --- |
 | Show festive header picture | on |
+| Title on the header picture | Форум по Лечебному Голоданию |
 | Show string of lights | on |
 | Show falling snowflakes | on |
 | Number of snowflakes | 60 |

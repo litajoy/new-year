@@ -4,6 +4,8 @@ return [
 	'option_group_description.newYearTheme' => 'Праздничная картинка в шапке, мерцающая гирлянда и падающие снежинки. Отключите дополнение, чтобы убрать всё сразу.',
 	'option.nytShowHeaderImage' => 'Праздничная картинка в шапке',
 	'option_explain.nytShowHeaderImage' => 'Заменяет фон шапки форума картинкой с гирляндами.',
+	'option.nytHeaderTitle' => 'Заголовок на картинке шапки',
+	'option_explain.nytHeaderTitle' => 'Показывается мягким блестящим золотом поверх картинки в шапке. Оставьте пустым, чтобы скрыть.',
 	'option.nytShowGarland' => 'Показывать гирлянду',
 	'option_explain.nytShowGarland' => 'Мерцающая гирлянда под панелью навигации.',
 	'option.nytShowSnow' => 'Показывать падающие снежинки',

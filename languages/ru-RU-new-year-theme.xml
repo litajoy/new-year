@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <language title="Русский" language_code="ru-RU" text_direction="LTR" export_version="2">
-  <phrase title="option.nytEndDate" addon_id="NewYearTheme" version_id="1010070" version_string="1.1.0"><![CDATA[Скрыть оформление после]]></phrase>
-  <phrase title="option.nytShowGarland" addon_id="NewYearTheme" version_id="1010070" version_string="1.1.0"><![CDATA[Показывать гирлянду]]></phrase>
-  <phrase title="option.nytShowHeaderImage" addon_id="NewYearTheme" version_id="1010070" version_string="1.1.0"><![CDATA[Праздничная картинка в шапке]]></phrase>
-  <phrase title="option.nytShowSnow" addon_id="NewYearTheme" version_id="1010070" version_string="1.1.0"><![CDATA[Показывать падающие снежинки]]></phrase>
-  <phrase title="option.nytSnowflakes" addon_id="NewYearTheme" version_id="1010070" version_string="1.1.0"><![CDATA[Количество снежинок]]></phrase>
-  <phrase title="option_explain.nytEndDate" addon_id="NewYearTheme" version_id="1010070" version_string="1.1.0"><![CDATA[Дата в формате ГГГГ-ММ-ДД. После этого дня оформление исчезнет само. Оставьте пустым, чтобы оставить его до отключения дополнения.]]></phrase>
-  <phrase title="option_explain.nytShowGarland" addon_id="NewYearTheme" version_id="1010070" version_string="1.1.0"><![CDATA[Мерцающая гирлянда под панелью навигации.]]></phrase>
-  <phrase title="option_explain.nytShowHeaderImage" addon_id="NewYearTheme" version_id="1010070" version_string="1.1.0"><![CDATA[Заменяет фон шапки форума картинкой с гирляндами.]]></phrase>
-  <phrase title="option_explain.nytShowSnow" addon_id="NewYearTheme" version_id="1010070" version_string="1.1.0"><![CDATA[Снег не показывается тем, кто включил на устройстве «уменьшение движения».]]></phrase>
-  <phrase title="option_explain.nytSnowflakes" addon_id="NewYearTheme" version_id="1010070" version_string="1.1.0"><![CDATA[Для широкого экрана. На телефонах снежинок меньше.]]></phrase>
-  <phrase title="option_group.newYearTheme" addon_id="NewYearTheme" version_id="1010070" version_string="1.1.0"><![CDATA[Новогоднее оформление]]></phrase>
-  <phrase title="option_group_description.newYearTheme" addon_id="NewYearTheme" version_id="1010070" version_string="1.1.0"><![CDATA[Праздничная картинка в шапке, мерцающая гирлянда и падающие снежинки. Отключите дополнение, чтобы убрать всё сразу.]]></phrase>
+  <phrase title="option.nytEndDate" addon_id="NewYearTheme" version_id="1010170" version_string="1.1.1"><![CDATA[Скрыть оформление после]]></phrase>
+  <phrase title="option.nytHeaderTitle" addon_id="NewYearTheme" version_id="1010170" version_string="1.1.1"><![CDATA[Заголовок на картинке шапки]]></phrase>
+  <phrase title="option.nytShowGarland" addon_id="NewYearTheme" version_id="1010170" version_string="1.1.1"><![CDATA[Показывать гирлянду]]></phrase>
+  <phrase title="option.nytShowHeaderImage" addon_id="NewYearTheme" version_id="1010170" version_string="1.1.1"><![CDATA[Праздничная картинка в шапке]]></phrase>
+  <phrase title="option.nytShowSnow" addon_id="NewYearTheme" version_id="1010170" version_string="1.1.1"><![CDATA[Показывать падающие снежинки]]></phrase>
+  <phrase title="option.nytSnowflakes" addon_id="NewYearTheme" version_id="1010170" version_string="1.1.1"><![CDATA[Количество снежинок]]></phrase>
+  <phrase title="option_explain.nytEndDate" addon_id="NewYearTheme" version_id="1010170" version_string="1.1.1"><![CDATA[Дата в формате ГГГГ-ММ-ДД. После этого дня оформление исчезнет само. Оставьте пустым, чтобы оставить его до отключения дополнения.]]></phrase>
+  <phrase title="option_explain.nytHeaderTitle" addon_id="NewYearTheme" version_id="1010170" version_string="1.1.1"><![CDATA[Показывается мягким блестящим золотом поверх картинки в шапке. Оставьте пустым, чтобы скрыть.]]></phrase>
+  <phrase title="option_explain.nytShowGarland" addon_id="NewYearTheme" version_id="1010170" version_string="1.1.1"><![CDATA[Мерцающая гирлянда под панелью навигации.]]></phrase>
+  <phrase title="option_explain.nytShowHeaderImage" addon_id="NewYearTheme" version_id="1010170" version_string="1.1.1"><![CDATA[Заменяет фон шапки форума картинкой с гирляндами.]]></phrase>
+  <phrase title="option_explain.nytShowSnow" addon_id="NewYearTheme" version_id="1010170" version_string="1.1.1"><![CDATA[Снег не показывается тем, кто включил на устройстве «уменьшение движения».]]></phrase>
+  <phrase title="option_explain.nytSnowflakes" addon_id="NewYearTheme" version_id="1010170" version_string="1.1.1"><![CDATA[Для широкого экрана. На телефонах снежинок меньше.]]></phrase>
+  <phrase title="option_group.newYearTheme" addon_id="NewYearTheme" version_id="1010170" version_string="1.1.1"><![CDATA[Новогоднее оформление]]></phrase>
+  <phrase title="option_group_description.newYearTheme" addon_id="NewYearTheme" version_id="1010170" version_string="1.1.1"><![CDATA[Праздничная картинка в шапке, мерцающая гирлянда и падающие снежинки. Отключите дополнение, чтобы убрать всё сразу.]]></phrase>
 </language>

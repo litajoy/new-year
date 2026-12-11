@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="public" title="nyt_decorations" version_id="1010070" version_string="1.1.0"><![CDATA[<xf:set var="$nytActive" value="{{ !$xf.options.nytEndDate OR $xf.options.nytEndDate >= date($xf.time, 'Y-m-d') }}" />
+  <template type="public" title="nyt_decorations" version_id="1010170" version_string="1.1.1"><![CDATA[<xf:set var="$nytActive" value="{{ !$xf.options.nytEndDate OR $xf.options.nytEndDate >= date($xf.time, 'Y-m-d') }}" />
 <xf:if is="$nytActive AND ($xf.options.nytShowHeaderImage OR $xf.options.nytShowGarland OR $xf.options.nytShowSnow)">
 <xf:css src="nyt_theme.less" />
 <xf:if is="$xf.options.nytShowHeaderImage">
@@ -10,7 +10,7 @@
 	data-garland="{{ $xf.options.nytShowGarland ? 1 : 0 }}"
 	data-snow="{{ $xf.options.nytShowSnow ? 1 : 0 }}"
 	data-flakes="{$xf.options.nytSnowflakes}"
-	data-until="{$xf.options.nytEndDate}"></div>
+	data-until="{$xf.options.nytEndDate}"><xf:if is="$xf.options.nytShowHeaderImage AND $xf.options.nytHeaderTitle"><div class="nyt-title">{$xf.options.nytHeaderTitle}</div></xf:if></div>
 <script>
 (function () {
 	var root = document.getElementById('nytRoot');
@@ -29,6 +29,14 @@
 
 	var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 	var SVGNS = 'http://www.w3.org/2000/svg';
+
+	/* Gold title on the header */
+	var title = root.querySelector('.nyt-title');
+	var header = document.querySelector('.p-header');
+	if (title && header) {
+		header.appendChild(title);
+		html.className += ' nyt-has-title';
+	}
 
 	/* String of lights */
 	if (d.garland === '1') {
@@ -189,7 +197,7 @@
 </script>
 </xf:if>
 ]]></template>
-  <template type="public" title="nyt_header.less" version_id="1010070" version_string="1.1.0"><![CDATA[// New Year theme: festive header picture
+  <template type="public" title="nyt_header.less" version_id="1010170" version_string="1.1.1"><![CDATA[// New Year theme: festive header picture
 .p-header
 {
 	background-color: #03031c;
@@ -219,12 +227,89 @@
 	filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .65));
 }
 
+// Gold title over the header picture
+html.nyt-has-title .p-header
+{
+	position: relative;
+}
+
+.nyt-title
+{
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	max-width: 62%;
+	font-family: Georgia, "Times New Roman", "PT Serif", serif;
+	font-size: 38px;
+	font-weight: normal;
+	line-height: 1.15;
+	letter-spacing: .03em;
+	text-align: center;
+	white-space: nowrap;
+	pointer-events: none;
+	color: #edd38a;
+	background: linear-gradient(100deg, #b8913f 0%, #e9cf8a 22%, #fff3cf 32%, #e6c879 44%, #b8913f 62%, #e9cf8a 82%, #b8913f 100%);
+	background-size: 260% 100%;
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	filter: drop-shadow(0 0 5px rgba(255, 214, 130, .4)) drop-shadow(0 1px 2px rgba(0, 0, 0, .9)) drop-shadow(0 0 12px rgba(2, 2, 30, .95));
+	animation: nyt-gold 10s linear infinite;
+}
+
+@keyframes nyt-gold
+{
+	from { background-position: 0% 0; }
+	to { background-position: -260% 0; }
+}
+
+@media (max-width: 1100px)
+{
+	.nyt-title
+	{
+		font-size: 27px;
+		left: auto;
+		right: 20px;
+		transform: translateY(-50%);
+		max-width: 55%;
+		white-space: normal;
+		text-align: right;
+	}
+}
+
+@media (max-width: 650px)
+{
+	.nyt-title
+	{
+		position: static;
+		transform: none;
+		max-width: none;
+		margin: 2px 0 8px;
+		font-size: 20px;
+		text-align: center;
+	}
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+	.nyt-title
+	{
+		animation: none;
+	}
+}
+
+html.nyt-off .nyt-title
+{
+	display: none;
+}
+
 html.nyt-off .p-header
 {
 	background-image: none;
 }
 ]]></template>
-  <template type="public" title="nyt_theme.less" version_id="1010070" version_string="1.1.0"><![CDATA[// New Year theme. Works on top of any style; nothing here changes the style itself.
+  <template type="public" title="nyt_theme.less" version_id="1010170" version_string="1.1.1"><![CDATA[// New Year theme. Works on top of any style; nothing here changes the style itself.
 
 // String of lights under the navigation bar
 .nyt-lights
