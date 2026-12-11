@@ -1,208 +1,79 @@
 // New Year theme. Works on top of any style; nothing here changes the style itself.
 
-// Greeting banner
-.nyt-banner
+// String of lights under the navigation bar
+.nyt-lights
 {
 	position: relative;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 18px;
-	margin: 12px 0 14px;
-	padding: 14px 64px 16px;
-	border-radius: 12px;
-	border: 1px solid rgba(214, 178, 94, .45);
-	color: #dfe8f2;
-	text-align: center;
+	height: 70px;
+	margin-bottom: -22px;
 	overflow: hidden;
-	background:
-		radial-gradient(1px 1px at 12% 28%, rgba(255,255,255,.75), transparent 60%),
-		radial-gradient(1px 1px at 27% 72%, rgba(255,255,255,.55), transparent 60%),
-		radial-gradient(1.5px 1.5px at 41% 18%, rgba(255,240,200,.8), transparent 60%),
-		radial-gradient(1px 1px at 58% 80%, rgba(255,255,255,.6), transparent 60%),
-		radial-gradient(1.5px 1.5px at 73% 30%, rgba(255,255,255,.7), transparent 60%),
-		radial-gradient(1px 1px at 88% 66%, rgba(255,240,200,.65), transparent 60%),
-		radial-gradient(ellipse at 50% 120%, rgba(214, 178, 94, .18), transparent 60%),
-		linear-gradient(135deg, #0b1626 0%, #13243b 50%, #0d1a2c 100%);
-	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .03), 0 6px 22px rgba(0, 0, 0, .25);
-	transition: opacity .35s ease, transform .35s ease;
-
-	&.nyt-banner--closing
-	{
-		opacity: 0;
-		transform: translateY(-6px);
-	}
-}
-
-.nyt-banner-text
-{
-	min-width: 0;
-}
-
-.nyt-banner-title
-{
-	font-family: Georgia, "Times New Roman", "PT Serif", serif;
-	font-style: italic;
-	font-size: 28px;
-	line-height: 1.2;
-	letter-spacing: .01em;
-	color: #e7c66f;
-	background: linear-gradient(100deg, #b8892b 0%, #f6dc8f 25%, #fff4cf 35%, #e9c565 50%, #b8892b 75%, #f6dc8f 100%);
-	background-size: 250% 100%;
-	-webkit-background-clip: text;
-	background-clip: text;
-	-webkit-text-fill-color: transparent;
-	animation: nyt-shimmer 9s linear infinite;
-	text-shadow: none;
-}
-
-.nyt-banner-sub
-{
-	margin-top: 5px;
-	font-size: 12px;
-	letter-spacing: .14em;
-	text-transform: uppercase;
-	color: #a9bbcf;
-}
-
-.nyt-orn
-{
-	flex: none;
-	align-self: flex-start;
-	margin-top: -15px;
-	line-height: 0;
-	transform-origin: 50% 0;
-	animation: nyt-sway 6s ease-in-out infinite;
-
-	&.nyt-orn--right
-	{
-		animation-delay: -3s;
-	}
+	pointer-events: none;
+	z-index: 2;
 
 	svg
 	{
-		display: block;
-		filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .35));
+		position: absolute;
+		top: 0;
+		left: 0;
 	}
 }
 
-.nyt-tools
+.nyt-wire
 {
-	position: absolute;
-	top: 8px;
-	right: 8px;
-	display: flex;
-	gap: 4px;
-}
+	fill: none;
+	stroke: #1a1d17;
+	stroke-width: 1.7;
 
-.nyt-btn
-{
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 28px;
-	height: 28px;
-	padding: 0;
-	border: 0;
-	border-radius: 50%;
-	background: transparent;
-	color: rgba(223, 232, 242, .55);
-	cursor: pointer;
-	transition: background .2s, color .2s;
-
-	&:hover,
-	&:focus-visible
+	&.nyt-wire--back
 	{
-		background: rgba(255, 255, 255, .08);
-		color: #fff;
+		stroke: #23281e;
+		stroke-width: 1.4;
 	}
-
-	&:focus-visible
-	{
-		outline: 2px solid rgba(231, 198, 111, .7);
-		outline-offset: 1px;
-	}
-
-	&.nyt-btn--snow[aria-pressed="true"]
-	{
-		color: #e7c66f;
-	}
-}
-
-// String of lights
-.nyt-garland
-{
-	position: absolute;
-	top: 0;
-	left: 0;
-	right: 0;
-	height: 48px;
-	overflow: hidden;
-	pointer-events: none;
-	z-index: 30;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 34' preserveAspectRatio='none'%3E%3Cpath d='M0 2 Q29 26 58 2' fill='none' stroke='%232b3324' stroke-width='1.6'/%3E%3C/svg%3E");
-	background-repeat: repeat-x;
-	background-size: var(--nyt-sp, 58px) 34px;
-}
-
-html.nyt-garland-top body
-{
-	position: relative;
-}
-
-html.nyt-garland-header .p-header
-{
-	position: relative;
-}
-
-html.nyt-garland-header .p-header-inner
-{
-	padding-top: 16px;
 }
 
 .nyt-bulb
 {
 	position: absolute;
-	top: 13px;
-	width: 10px;
-	height: 15px;
-	margin-left: -5px;
-	border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
-	--c: #ffd56b;
-	--g: rgba(255, 213, 107, .55);
-	background: radial-gradient(circle at 38% 30%, #fff 0, #fff 10%, var(--c) 45%, var(--c) 100%);
-	box-shadow: 0 0 6px 1px var(--g), 0 0 14px 4px var(--g);
-	animation: nyt-twinkle 3.5s ease-in-out infinite;
+	width: 0;
+	height: 0;
+	transform-origin: 0 0;
+	--c: #ff2e63;
+	--g: rgba(255, 46, 99, .55);
 
+	&.nyt-bulb--b { --c: #2f7bff; --g: rgba(47, 123, 255, .55); }
+	&.nyt-bulb--p { --c: #ff5fb0; --g: rgba(255, 95, 176, .55); }
+	&.nyt-bulb--c { --c: #39c3ff; --g: rgba(57, 195, 255, .5); }
+
+	// socket
 	&::before
 	{
 		content: "";
 		position: absolute;
-		top: -4px;
-		left: 2.5px;
+		left: -2.5px;
+		top: 0;
 		width: 5px;
 		height: 5px;
-		border-radius: 1px;
-		background: #3a4030;
+		border-radius: 1px 1px 2px 2px;
+		background: #2a2d26;
 	}
 
-	&.nyt-bulb--tilt
+	// glass
+	&::after
 	{
-		transform: rotate(10deg);
+		content: "";
+		position: absolute;
+		left: -4.5px;
+		top: 4px;
+		width: 9px;
+		height: 12px;
+		border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+		background: radial-gradient(circle at 50% 40%, #fff 0, #fff 18%, var(--c) 60%);
+		box-shadow: 0 0 3px 1px var(--c), 0 0 10px 3px var(--g);
+		animation: nyt-twinkle var(--nyt-t, 3.5s) ease-in-out var(--nyt-d, 0s) infinite;
 	}
-
-	&:not(.nyt-bulb--tilt)
-	{
-		transform: rotate(-8deg);
-	}
-
-	&.nyt-bulb--1 { --c: #ff5b5b; --g: rgba(255, 91, 91, .55); }
-	&.nyt-bulb--2 { --c: #4fe08a; --g: rgba(79, 224, 138, .5); }
-	&.nyt-bulb--3 { --c: #62b8ff; --g: rgba(98, 184, 255, .55); }
-	&.nyt-bulb--4 { --c: #fff0c8; --g: rgba(255, 240, 200, .55); }
 }
 
-// Falling snow
+// Falling snowflakes
 .nyt-snow
 {
 	position: fixed;
@@ -215,75 +86,36 @@ html.nyt-garland-header .p-header-inner
 @keyframes nyt-twinkle
 {
 	0%, 100% { opacity: 1; }
-	50% { opacity: .35; }
-}
-
-@keyframes nyt-shimmer
-{
-	from { background-position: 0% 0; }
-	to { background-position: -250% 0; }
-}
-
-@keyframes nyt-sway
-{
-	0%, 100% { transform: rotate(-4deg); }
-	50% { transform: rotate(4deg); }
+	45% { opacity: .55; }
+	55% { opacity: .9; }
 }
 
 @media (max-width: 650px)
 {
-	.nyt-banner
+	.nyt-lights
 	{
-		gap: 10px;
-		margin: 8px 0 10px;
-		padding: 12px 44px 13px 14px;
-	}
-
-	.nyt-banner-title
-	{
-		font-size: 20px;
-	}
-
-	.nyt-banner-sub
-	{
-		font-size: 10.5px;
-		letter-spacing: .1em;
-	}
-
-	.nyt-orn svg
-	{
-		width: 24px;
-		height: 44px;
-	}
-
-	.nyt-orn--right
-	{
-		display: none;
-	}
-
-	.nyt-tools
-	{
-		top: 4px;
-		right: 4px;
-		flex-direction: column;
-		gap: 0;
+		height: 50px;
+		margin-bottom: -14px;
 	}
 }
 
 @media (prefers-reduced-motion: reduce)
 {
-	.nyt-bulb,
-	.nyt-orn,
-	.nyt-banner-title
+	.nyt-bulb::after
 	{
 		animation: none;
 	}
 }
 
+html.nyt-off .nyt-lights,
+html.nyt-off .nyt-snow
+{
+	display: none;
+}
+
 @media print
 {
-	.nyt-banner,
-	.nyt-garland,
+	.nyt-lights,
 	.nyt-snow
 	{
 		display: none !important;

@@ -1,52 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="public" title="nyt_decorations" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:if is="$xf.options.nytShowBanner OR $xf.options.nytShowGarland OR $xf.options.nytShowSnow">
+  <template type="public" title="nyt_decorations" version_id="1010070" version_string="1.1.0"><![CDATA[<xf:set var="$nytActive" value="{{ !$xf.options.nytEndDate OR $xf.options.nytEndDate >= date($xf.time, 'Y-m-d') }}" />
+<xf:if is="$nytActive AND ($xf.options.nytShowHeaderImage OR $xf.options.nytShowGarland OR $xf.options.nytShowSnow)">
 <xf:css src="nyt_theme.less" />
-<div id="nytRoot" class="nyt-root" hidden
-	data-banner="{{ $xf.options.nytShowBanner ? 1 : 0 }}"
+<xf:if is="$xf.options.nytShowHeaderImage">
+	<xf:css src="nyt_header.less" />
+</xf:if>
+<div id="nytRoot" hidden
 	data-garland="{{ $xf.options.nytShowGarland ? 1 : 0 }}"
 	data-snow="{{ $xf.options.nytShowSnow ? 1 : 0 }}"
 	data-flakes="{$xf.options.nytSnowflakes}"
-	data-greeting-after="{$xf.options.nytGreetingAfter}"
-	data-until="{$xf.options.nytEndDate}">
-	<div class="nyt-banner" role="note">
-		<span class="nyt-orn nyt-orn--left" aria-hidden="true">
-			<svg viewBox="0 0 40 72" width="34" height="62">
-				<defs><radialGradient id="nytBallGold" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#fff6d0"/><stop offset=".35" stop-color="#e8c25a"/><stop offset="1" stop-color="#8a6516"/></radialGradient></defs>
-				<line x1="20" y1="0" x2="20" y2="30" stroke="#c9a54a" stroke-width="1"/>
-				<rect x="16" y="28" width="8" height="6" rx="1.5" fill="#c9a54a"/>
-				<circle cx="20" cy="50" r="17" fill="url(#nytBallGold)"/>
-				<path d="M5 46 Q20 54 35 46" stroke="#fff3c4" stroke-opacity=".55" stroke-width="1.2" fill="none"/>
-				<path d="M4 53 Q20 61 36 53" stroke="#7a5a12" stroke-opacity=".5" stroke-width="1" fill="none"/>
-			</svg>
-		</span>
-		<div class="nyt-banner-text">
-			<div class="nyt-banner-title">{$xf.options.nytGreeting}</div>
-			<xf:if is="$xf.options.nytSubtitle">
-				<div class="nyt-banner-sub">{$xf.options.nytSubtitle}</div>
-			</xf:if>
-		</div>
-		<span class="nyt-orn nyt-orn--right" aria-hidden="true">
-			<svg viewBox="0 0 40 72" width="34" height="62">
-				<defs><radialGradient id="nytBallRed" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ffd0d0"/><stop offset=".35" stop-color="#c0283a"/><stop offset="1" stop-color="#5a0d18"/></radialGradient></defs>
-				<line x1="20" y1="0" x2="20" y2="22" stroke="#c9a54a" stroke-width="1"/>
-				<rect x="16" y="20" width="8" height="6" rx="1.5" fill="#c9a54a"/>
-				<circle cx="20" cy="42" r="17" fill="url(#nytBallRed)"/>
-				<path d="M20 30 l2.4 6.6 7 .2 -5.5 4.3 2 6.7 -5.9 -4 -5.9 4 2 -6.7 -5.5 -4.3 7 -.2z" fill="#f3d27a" fill-opacity=".9"/>
-			</svg>
-		</span>
-		<div class="nyt-tools">
-			<xf:if is="$xf.options.nytShowSnow">
-				<button type="button" class="nyt-btn nyt-btn--snow" title="{{ phrase('nyt_toggle_snow')|for_attr }}" aria-label="{{ phrase('nyt_toggle_snow')|for_attr }}" aria-pressed="true">
-					<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3 10.2l3.4-.9-.9-3.4M21 13.8l-3.4.9.9 3.4M3 13.8l3.4.9-.9 3.4M21 10.2l-3.4-.9.9-3.4"/></g></svg>
-				</button>
-			</xf:if>
-			<button type="button" class="nyt-btn nyt-btn--close" title="{{ phrase('nyt_hide_greeting')|for_attr }}" aria-label="{{ phrase('nyt_hide_greeting')|for_attr }}">
-				<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-			</button>
-		</div>
-	</div>
-</div>
+	data-until="{$xf.options.nytEndDate}"></div>
 <script>
 (function () {
 	var root = document.getElementById('nytRoot');
@@ -59,362 +23,283 @@
 		var p = d.until.split('-');
 		if (p.length === 3) {
 			var until = new Date(+p[0], +p[1] - 1, +p[2], 23, 59, 59);
-			if (!isNaN(until.getTime()) && now > until) { root.parentNode.removeChild(root); return; }
+			if (!isNaN(until.getTime()) && now > until) { html.className += ' nyt-off'; return; }
 		}
 	}
 
 	var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-	function getPref(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
-	function setPref(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+	var SVGNS = 'http://www.w3.org/2000/svg';
 
-	/* Snow */
-	var snow = null;
-	function startSnow() {
-		if (snow) { return; }
-		var canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
-		if (!ctx) { return; }
-		canvas.className = 'nyt-snow';
-		canvas.setAttribute('aria-hidden', 'true');
-		body.appendChild(canvas);
-
-		var color = '255,255,255';
-		var bg = window.getComputedStyle(body).backgroundColor;
-		var m = bg && bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);
-		if (m && (m[4] === undefined || +m[4] > 0.5) && (0.299 * m[1] + 0.587 * m[2] + 0.114 * m[3]) > 160) {
-			color = '150,182,222';
-		}
-
-		var w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), flakes = [], raf = 0, last = 0;
-		var target = Math.max(10, parseInt(d.flakes, 10) || 60);
-
-		function makeFlake(randomY) {
-			var r = 0.8 + Math.pow(Math.random(), 2) * 2.6;
-			return {
-				x: Math.random() * w,
-				y: randomY ? Math.random() * h : -5,
-				r: r,
-				vy: 18 + r * 14 + Math.random() * 10,
-				amp: 8 + Math.random() * 22,
-				freq: 0.3 + Math.random() * 0.6,
-				phase: Math.random() * 6.28,
-				a: 0.35 + Math.random() * 0.5
-			};
-		}
-		function resize() {
-			w = window.innerWidth; h = window.innerHeight;
-			canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-			canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
-			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-			var n = Math.max(10, Math.round(target * Math.min(1, w / 1400)));
-			while (flakes.length < n) { flakes.push(makeFlake(true)); }
-			flakes.length = n;
-		}
-		function frame(t) {
-			raf = window.requestAnimationFrame(frame);
-			var dt = last ? Math.min((t - last) / 1000, 0.1) : 0;
-			last = t;
-			ctx.clearRect(0, 0, w, h);
-			for (var i = 0; i < flakes.length; i++) {
-				var f = flakes[i];
-				f.y += f.vy * dt;
-				if (f.y > h + 5) { flakes[i] = f = makeFlake(false); }
-				var x = f.x + Math.sin(t / 1000 * f.freq + f.phase) * f.amp;
-				ctx.beginPath();
-				ctx.fillStyle = 'rgba(' + color + ',' + f.a + ')';
-				ctx.arc(x, f.y, f.r, 0, 6.2832);
-				ctx.fill();
-			}
-		}
-		resize();
-		window.addEventListener('resize', resize);
-		raf = window.requestAnimationFrame(frame);
-		snow = {
-			stop: function () {
-				window.cancelAnimationFrame(raf);
-				window.removeEventListener('resize', resize);
-				if (canvas.parentNode) { canvas.parentNode.removeChild(canvas); }
-				snow = null;
-			}
-		};
-	}
-
-	var snowAllowed = d.snow === '1';
-	var snowPref = getPref('nytSnow');
-	var snowOn = snowAllowed && (snowPref ? snowPref === 'on' : !reduceMotion);
-	if (snowOn) { startSnow(); }
-
-	/* Lights */
+	/* String of lights */
 	if (d.garland === '1') {
-		var header = document.querySelector('.p-header');
-		var host = header && header.offsetHeight > 30 ? header : body;
-		var garland = document.createElement('div');
-		garland.className = 'nyt-garland';
-		garland.setAttribute('aria-hidden', 'true');
-		host.insertBefore(garland, host.firstChild);
-		html.className += host === body ? ' nyt-garland-top' : ' nyt-garland-header';
+		var strip = document.createElement('div');
+		strip.className = 'nyt-lights';
+		strip.setAttribute('aria-hidden', 'true');
+		var pBody = document.querySelector('.p-body');
+		if (pBody && pBody.parentNode) { pBody.parentNode.insertBefore(strip, pBody); }
+		else { body.insertBefore(strip, body.firstChild); }
 
+		var colors = ['r', 'b', 'p', 'b', 'r', 'c', 'p', 'b'];
 		var lastW = 0;
 		var buildLights = function () {
-			var cw = garland.clientWidth || html.clientWidth;
-			if (Math.abs(cw - lastW) < 2) { return; }
-			lastW = cw;
-			var sp = cw < 600 ? 44 : 58;
-			garland.style.setProperty('--nyt-sp', sp + 'px');
-			garland.innerHTML = '';
-			var count = Math.ceil(cw / sp);
-			for (var i = 0; i < count; i++) {
-				var b = document.createElement('i');
-				b.className = 'nyt-bulb nyt-bulb--' + (i % 5) + (i % 2 ? ' nyt-bulb--tilt' : '');
-				b.style.left = (sp / 2 + i * sp) + 'px';
-				b.style.animationDelay = (-Math.random() * 5).toFixed(2) + 's';
-				b.style.animationDuration = (2.6 + Math.random() * 2.8).toFixed(2) + 's';
-				garland.appendChild(b);
-			}
+			var w = strip.clientWidth;
+			if (!w || Math.abs(w - lastW) < 2) { return; }
+			lastW = w;
+			var small = w < 650;
+			var h = strip.clientHeight || 64;
+			var strands = [
+				{ y: 2, sag: small ? 16 : 22, period: small ? 96 : 140, shift: 0, ts: [0.17, 0.39, 0.61, 0.83], cls: 'nyt-wire' },
+				{ y: 6, sag: small ? 11 : 15, period: small ? 74 : 104, shift: 0.5, ts: [0.3, 0.7], cls: 'nyt-wire nyt-wire--back' }
+			];
+
+			strip.innerHTML = '';
+			var svg = document.createElementNS(SVGNS, 'svg');
+			svg.setAttribute('width', w); svg.setAttribute('height', h);
+			svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+			strip.appendChild(svg);
+
+			var n = 0;
+			strands.forEach(function (s) {
+				var start = -s.period * s.shift, dpath = 'M' + start + ' ' + s.y;
+				for (var x0 = start; x0 < w; x0 += s.period) {
+					dpath += ' Q' + (x0 + s.period / 2) + ' ' + (s.y + 2 * s.sag) + ' ' + (x0 + s.period) + ' ' + s.y;
+					s.ts.forEach(function (t) {
+						var bx = x0 + s.period * t;
+						if (bx < 4 || bx > w - 4) { return; }
+						var by = s.y + 4 * s.sag * t * (1 - t);
+						var slope = 4 * s.sag * (1 - 2 * t) / s.period;
+						var b = document.createElement('i');
+						b.className = 'nyt-bulb nyt-bulb--' + colors[n % colors.length];
+						b.style.left = bx.toFixed(1) + 'px';
+						b.style.top = by.toFixed(1) + 'px';
+						b.style.transform = 'rotate(' + (Math.atan(slope) * 57.3).toFixed(1) + 'deg)';
+						b.style.setProperty('--nyt-d', (-Math.random() * 6).toFixed(2) + 's');
+						b.style.setProperty('--nyt-t', (2.4 + Math.random() * 3).toFixed(2) + 's');
+						strip.appendChild(b);
+						n++;
+					});
+				}
+				var path = document.createElementNS(SVGNS, 'path');
+				path.setAttribute('d', dpath);
+				path.setAttribute('class', s.cls);
+				svg.insertBefore(path, svg.firstChild);
+			});
 		};
 		buildLights();
 		var rt;
 		window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(buildLights, 150); });
 	}
 
-	/* Greeting */
-	if (d.banner === '1') {
-		var banner = root.querySelector('.nyt-banner');
-		var title = banner.querySelector('.nyt-banner-title');
-		if (now.getMonth() === 0 && d.greetingAfter) { title.textContent = d.greetingAfter; }
-		var key = title.textContent.replace(/\s+/g, ' ').trim();
+	/* Falling snowflakes */
+	if (d.snow === '1' && !reduceMotion) {
+		var canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+		if (!ctx) { return; }
+		canvas.className = 'nyt-snow';
+		canvas.setAttribute('aria-hidden', 'true');
+		body.appendChild(canvas);
 
-		if (getPref('nytBannerClosed') !== key) {
-			var inner = document.querySelector('.p-body-inner');
-			if (inner) { inner.insertBefore(banner, inner.firstChild); }
-			else { body.insertBefore(banner, body.firstChild); }
-
-			banner.querySelector('.nyt-btn--close').addEventListener('click', function () {
-				setPref('nytBannerClosed', key);
-				banner.className += ' nyt-banner--closing';
-				setTimeout(function () { if (banner.parentNode) { banner.parentNode.removeChild(banner); } }, reduceMotion ? 0 : 350);
-			});
-
-			var snowBtn = banner.querySelector('.nyt-btn--snow');
-			if (snowBtn) {
-				snowBtn.setAttribute('aria-pressed', snowOn ? 'true' : 'false');
-				snowBtn.addEventListener('click', function () {
-					snowOn = !snowOn;
-					setPref('nytSnow', snowOn ? 'on' : 'off');
-					snowBtn.setAttribute('aria-pressed', snowOn ? 'true' : 'false');
-					if (snowOn) { startSnow(); } else if (snow) { snow.stop(); }
-				});
-			}
+		var rgb = '255,255,255';
+		var bg = window.getComputedStyle(body).backgroundColor;
+		var m = bg && bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);
+		if (m && (m[4] === undefined || +m[4] > 0.5) && (0.299 * m[1] + 0.587 * m[2] + 0.114 * m[3]) > 160) {
+			rgb = '140,175,220';
 		}
+
+		var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+		/* Three crystal shapes, drawn once and reused */
+		var makeSprite = function (kind) {
+			var S = 32, c = document.createElement('canvas'), g = c.getContext('2d');
+			c.width = c.height = S;
+			g.translate(S / 2, S / 2);
+			g.strokeStyle = 'rgb(' + rgb + ')';
+			g.lineCap = 'round';
+			g.lineWidth = kind === 0 ? 2.6 : 2.2;
+			g.shadowColor = 'rgba(' + rgb + ',0.6)';
+			g.shadowBlur = 2;
+			for (var i = 0; i < 6; i++) {
+				g.beginPath();
+				g.moveTo(0, 0); g.lineTo(0, -13);
+				if (kind === 1) {
+					g.moveTo(0, -7); g.lineTo(-4.5, -11); g.moveTo(0, -7); g.lineTo(4.5, -11);
+				} else if (kind === 2) {
+					g.moveTo(0, -5); g.lineTo(-3.5, -8); g.moveTo(0, -5); g.lineTo(3.5, -8);
+					g.moveTo(0, -9.5); g.lineTo(-3, -12); g.moveTo(0, -9.5); g.lineTo(3, -12);
+				}
+				g.stroke();
+				g.rotate(Math.PI / 3);
+			}
+			if (kind === 0) {
+				g.beginPath(); g.fillStyle = 'rgb(' + rgb + ')'; g.arc(0, 0, 2.2, 0, 6.2832); g.fill();
+			}
+			return c;
+		};
+		var sprites = [makeSprite(0), makeSprite(1), makeSprite(2)];
+
+		var w = 0, h = 0, flakes = [], last = 0;
+		var target = Math.max(10, parseInt(d.flakes, 10) || 60);
+
+		var makeFlake = function (randomY) {
+			var size = 5 + Math.pow(Math.random(), 1.6) * 8;
+			return {
+				x: Math.random() * w,
+				y: randomY ? Math.random() * h : -12,
+				s: size,
+				img: sprites[Math.floor(Math.random() * 3)],
+				vy: 14 + size * 2.4 + Math.random() * 10,
+				amp: 10 + Math.random() * 24,
+				freq: 0.25 + Math.random() * 0.5,
+				phase: Math.random() * 6.28,
+				rot: Math.random() * 6.28,
+				spin: (Math.random() - 0.5) * 1.2,
+				a: 0.45 + Math.random() * 0.5
+			};
+		};
+		var resize = function () {
+			w = window.innerWidth; h = window.innerHeight;
+			canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+			canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+			var count = Math.max(10, Math.round(target * Math.min(1, w / 1400)));
+			while (flakes.length < count) { flakes.push(makeFlake(true)); }
+			flakes.length = count;
+		};
+		var frame = function (t) {
+			window.requestAnimationFrame(frame);
+			var dt = last ? Math.min((t - last) / 1000, 0.1) : 0;
+			last = t;
+			ctx.setTransform(1, 0, 0, 1, 0, 0);
+			ctx.clearRect(0, 0, canvas.width, canvas.height);
+			for (var i = 0; i < flakes.length; i++) {
+				var f = flakes[i];
+				f.y += f.vy * dt;
+				f.rot += f.spin * dt;
+				if (f.y > h + 12) { flakes[i] = f = makeFlake(false); }
+				var x = f.x + Math.sin(t / 1000 * f.freq + f.phase) * f.amp;
+				var cs = Math.cos(f.rot) * dpr, sn = Math.sin(f.rot) * dpr;
+				ctx.setTransform(cs, sn, -sn, cs, x * dpr, f.y * dpr);
+				ctx.globalAlpha = f.a;
+				ctx.drawImage(f.img, -f.s / 2, -f.s / 2, f.s, f.s);
+			}
+		};
+		resize();
+		window.addEventListener('resize', resize);
+		window.requestAnimationFrame(frame);
 	}
 })();
 </script>
 </xf:if>
 ]]></template>
-  <template type="public" title="nyt_theme.less" version_id="1000070" version_string="1.0.0"><![CDATA[// New Year theme. Works on top of any style; nothing here changes the style itself.
+  <template type="public" title="nyt_header.less" version_id="1010070" version_string="1.1.0"><![CDATA[// New Year theme: festive header picture
+.p-header
+{
+	background-color: #03031c;
+	background-image: url('styles/newyeartheme/header-lights.jpg');
+	background-repeat: repeat-x;
+	background-position: center top;
+	background-size: auto 100%;
+	min-height: 130px;
+}
 
-// Greeting banner
-.nyt-banner
+@media (max-width: 650px)
+{
+	.p-header
+	{
+		min-height: 0;
+	}
+}
+
+.p-header-inner,
+.p-header-content
+{
+	background: transparent;
+}
+
+.p-header-logo
+{
+	filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .65));
+}
+
+html.nyt-off .p-header
+{
+	background-image: none;
+}
+]]></template>
+  <template type="public" title="nyt_theme.less" version_id="1010070" version_string="1.1.0"><![CDATA[// New Year theme. Works on top of any style; nothing here changes the style itself.
+
+// String of lights under the navigation bar
+.nyt-lights
 {
 	position: relative;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 18px;
-	margin: 12px 0 14px;
-	padding: 14px 64px 16px;
-	border-radius: 12px;
-	border: 1px solid rgba(214, 178, 94, .45);
-	color: #dfe8f2;
-	text-align: center;
+	height: 70px;
+	margin-bottom: -22px;
 	overflow: hidden;
-	background:
-		radial-gradient(1px 1px at 12% 28%, rgba(255,255,255,.75), transparent 60%),
-		radial-gradient(1px 1px at 27% 72%, rgba(255,255,255,.55), transparent 60%),
-		radial-gradient(1.5px 1.5px at 41% 18%, rgba(255,240,200,.8), transparent 60%),
-		radial-gradient(1px 1px at 58% 80%, rgba(255,255,255,.6), transparent 60%),
-		radial-gradient(1.5px 1.5px at 73% 30%, rgba(255,255,255,.7), transparent 60%),
-		radial-gradient(1px 1px at 88% 66%, rgba(255,240,200,.65), transparent 60%),
-		radial-gradient(ellipse at 50% 120%, rgba(214, 178, 94, .18), transparent 60%),
-		linear-gradient(135deg, #0b1626 0%, #13243b 50%, #0d1a2c 100%);
-	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .03), 0 6px 22px rgba(0, 0, 0, .25);
-	transition: opacity .35s ease, transform .35s ease;
-
-	&.nyt-banner--closing
-	{
-		opacity: 0;
-		transform: translateY(-6px);
-	}
-}
-
-.nyt-banner-text
-{
-	min-width: 0;
-}
-
-.nyt-banner-title
-{
-	font-family: Georgia, "Times New Roman", "PT Serif", serif;
-	font-style: italic;
-	font-size: 28px;
-	line-height: 1.2;
-	letter-spacing: .01em;
-	color: #e7c66f;
-	background: linear-gradient(100deg, #b8892b 0%, #f6dc8f 25%, #fff4cf 35%, #e9c565 50%, #b8892b 75%, #f6dc8f 100%);
-	background-size: 250% 100%;
-	-webkit-background-clip: text;
-	background-clip: text;
-	-webkit-text-fill-color: transparent;
-	animation: nyt-shimmer 9s linear infinite;
-	text-shadow: none;
-}
-
-.nyt-banner-sub
-{
-	margin-top: 5px;
-	font-size: 12px;
-	letter-spacing: .14em;
-	text-transform: uppercase;
-	color: #a9bbcf;
-}
-
-.nyt-orn
-{
-	flex: none;
-	align-self: flex-start;
-	margin-top: -15px;
-	line-height: 0;
-	transform-origin: 50% 0;
-	animation: nyt-sway 6s ease-in-out infinite;
-
-	&.nyt-orn--right
-	{
-		animation-delay: -3s;
-	}
+	pointer-events: none;
+	z-index: 2;
 
 	svg
 	{
-		display: block;
-		filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .35));
+		position: absolute;
+		top: 0;
+		left: 0;
 	}
 }
 
-.nyt-tools
+.nyt-wire
 {
-	position: absolute;
-	top: 8px;
-	right: 8px;
-	display: flex;
-	gap: 4px;
-}
+	fill: none;
+	stroke: #1a1d17;
+	stroke-width: 1.7;
 
-.nyt-btn
-{
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 28px;
-	height: 28px;
-	padding: 0;
-	border: 0;
-	border-radius: 50%;
-	background: transparent;
-	color: rgba(223, 232, 242, .55);
-	cursor: pointer;
-	transition: background .2s, color .2s;
-
-	&:hover,
-	&:focus-visible
+	&.nyt-wire--back
 	{
-		background: rgba(255, 255, 255, .08);
-		color: #fff;
+		stroke: #23281e;
+		stroke-width: 1.4;
 	}
-
-	&:focus-visible
-	{
-		outline: 2px solid rgba(231, 198, 111, .7);
-		outline-offset: 1px;
-	}
-
-	&.nyt-btn--snow[aria-pressed="true"]
-	{
-		color: #e7c66f;
-	}
-}
-
-// String of lights
-.nyt-garland
-{
-	position: absolute;
-	top: 0;
-	left: 0;
-	right: 0;
-	height: 48px;
-	overflow: hidden;
-	pointer-events: none;
-	z-index: 30;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 34' preserveAspectRatio='none'%3E%3Cpath d='M0 2 Q29 26 58 2' fill='none' stroke='%232b3324' stroke-width='1.6'/%3E%3C/svg%3E");
-	background-repeat: repeat-x;
-	background-size: var(--nyt-sp, 58px) 34px;
-}
-
-html.nyt-garland-top body
-{
-	position: relative;
-}
-
-html.nyt-garland-header .p-header
-{
-	position: relative;
-}
-
-html.nyt-garland-header .p-header-inner
-{
-	padding-top: 16px;
 }
 
 .nyt-bulb
 {
 	position: absolute;
-	top: 13px;
-	width: 10px;
-	height: 15px;
-	margin-left: -5px;
-	border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
-	--c: #ffd56b;
-	--g: rgba(255, 213, 107, .55);
-	background: radial-gradient(circle at 38% 30%, #fff 0, #fff 10%, var(--c) 45%, var(--c) 100%);
-	box-shadow: 0 0 6px 1px var(--g), 0 0 14px 4px var(--g);
-	animation: nyt-twinkle 3.5s ease-in-out infinite;
+	width: 0;
+	height: 0;
+	transform-origin: 0 0;
+	--c: #ff2e63;
+	--g: rgba(255, 46, 99, .55);
 
+	&.nyt-bulb--b { --c: #2f7bff; --g: rgba(47, 123, 255, .55); }
+	&.nyt-bulb--p { --c: #ff5fb0; --g: rgba(255, 95, 176, .55); }
+	&.nyt-bulb--c { --c: #39c3ff; --g: rgba(57, 195, 255, .5); }
+
+	// socket
 	&::before
 	{
 		content: "";
 		position: absolute;
-		top: -4px;
-		left: 2.5px;
+		left: -2.5px;
+		top: 0;
 		width: 5px;
 		height: 5px;
-		border-radius: 1px;
-		background: #3a4030;
+		border-radius: 1px 1px 2px 2px;
+		background: #2a2d26;
 	}
 
-	&.nyt-bulb--tilt
+	// glass
+	&::after
 	{
-		transform: rotate(10deg);
+		content: "";
+		position: absolute;
+		left: -4.5px;
+		top: 4px;
+		width: 9px;
+		height: 12px;
+		border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+		background: radial-gradient(circle at 50% 40%, #fff 0, #fff 18%, var(--c) 60%);
+		box-shadow: 0 0 3px 1px var(--c), 0 0 10px 3px var(--g);
+		animation: nyt-twinkle var(--nyt-t, 3.5s) ease-in-out var(--nyt-d, 0s) infinite;
 	}
-
-	&:not(.nyt-bulb--tilt)
-	{
-		transform: rotate(-8deg);
-	}
-
-	&.nyt-bulb--1 { --c: #ff5b5b; --g: rgba(255, 91, 91, .55); }
-	&.nyt-bulb--2 { --c: #4fe08a; --g: rgba(79, 224, 138, .5); }
-	&.nyt-bulb--3 { --c: #62b8ff; --g: rgba(98, 184, 255, .55); }
-	&.nyt-bulb--4 { --c: #fff0c8; --g: rgba(255, 240, 200, .55); }
 }
 
-// Falling snow
+// Falling snowflakes
 .nyt-snow
 {
 	position: fixed;
@@ -427,75 +312,36 @@ html.nyt-garland-header .p-header-inner
 @keyframes nyt-twinkle
 {
 	0%, 100% { opacity: 1; }
-	50% { opacity: .35; }
-}
-
-@keyframes nyt-shimmer
-{
-	from { background-position: 0% 0; }
-	to { background-position: -250% 0; }
-}
-
-@keyframes nyt-sway
-{
-	0%, 100% { transform: rotate(-4deg); }
-	50% { transform: rotate(4deg); }
+	45% { opacity: .55; }
+	55% { opacity: .9; }
 }
 
 @media (max-width: 650px)
 {
-	.nyt-banner
+	.nyt-lights
 	{
-		gap: 10px;
-		margin: 8px 0 10px;
-		padding: 12px 44px 13px 14px;
-	}
-
-	.nyt-banner-title
-	{
-		font-size: 20px;
-	}
-
-	.nyt-banner-sub
-	{
-		font-size: 10.5px;
-		letter-spacing: .1em;
-	}
-
-	.nyt-orn svg
-	{
-		width: 24px;
-		height: 44px;
-	}
-
-	.nyt-orn--right
-	{
-		display: none;
-	}
-
-	.nyt-tools
-	{
-		top: 4px;
-		right: 4px;
-		flex-direction: column;
-		gap: 0;
+		height: 50px;
+		margin-bottom: -14px;
 	}
 }
 
 @media (prefers-reduced-motion: reduce)
 {
-	.nyt-bulb,
-	.nyt-orn,
-	.nyt-banner-title
+	.nyt-bulb::after
 	{
 		animation: none;
 	}
 }
 
+html.nyt-off .nyt-lights,
+html.nyt-off .nyt-snow
+{
+	display: none;
+}
+
 @media print
 {
-	.nyt-banner,
-	.nyt-garland,
+	.nyt-lights,
 	.nyt-snow
 	{
 		display: none !important;

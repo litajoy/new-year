@@ -1,37 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <options>
-  <option option_id="nytShowBanner" edit_format="onoff" data_type="boolean" advanced="0">
+  <option option_id="nytShowHeaderImage" edit_format="onoff" data_type="boolean" advanced="0">
     <default_value>1</default_value>
     <relation group_id="newYearTheme" display_order="10"/>
   </option>
-  <option option_id="nytGreeting" edit_format="textbox" data_type="string" advanced="0">
-    <default_value>С Наступающим Новым Годом!</default_value>
-    <relation group_id="newYearTheme" display_order="20"/>
-  </option>
-  <option option_id="nytGreetingAfter" edit_format="textbox" data_type="string" advanced="0">
-    <default_value>С Новым Годом!</default_value>
-    <relation group_id="newYearTheme" display_order="30"/>
-  </option>
-  <option option_id="nytSubtitle" edit_format="textbox" data_type="string" advanced="0">
-    <default_value>Здоровья, тепла и радости в новом году</default_value>
-    <relation group_id="newYearTheme" display_order="40"/>
-  </option>
   <option option_id="nytShowGarland" edit_format="onoff" data_type="boolean" advanced="0">
     <default_value>1</default_value>
-    <relation group_id="newYearTheme" display_order="50"/>
+    <relation group_id="newYearTheme" display_order="20"/>
   </option>
   <option option_id="nytShowSnow" edit_format="onoff" data_type="boolean" advanced="0">
     <default_value>1</default_value>
-    <relation group_id="newYearTheme" display_order="60"/>
+    <relation group_id="newYearTheme" display_order="30"/>
   </option>
   <option option_id="nytSnowflakes" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
     <default_value>60</default_value>
     <edit_format_params>min=10
 max=250</edit_format_params>
-    <relation group_id="newYearTheme" display_order="70"/>
+    <relation group_id="newYearTheme" display_order="40"/>
   </option>
   <option option_id="nytEndDate" edit_format="textbox" data_type="string" advanced="0">
     <default_value>2027-01-14</default_value>
-    <relation group_id="newYearTheme" display_order="80"/>
+    <relation group_id="newYearTheme" display_order="50"/>
   </option>
 </options>

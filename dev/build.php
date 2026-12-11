@@ -82,6 +82,15 @@ if (in_array('--zip', $argv))
 		if (strpos($rel, '_output/') === 0 || strpos($rel, '_releases/') === 0) continue;
 		$zip->addFile($file->getPathname(), "upload/src/addons/NewYearTheme/$rel");
 	}
+	$extra = __DIR__ . '/upload';
+	if (is_dir($extra))
+	{
+		$it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($extra, FilesystemIterator::SKIP_DOTS));
+		foreach ($it AS $file)
+		{
+			$zip->addFile($file->getPathname(), 'upload/' . substr($file->getPathname(), strlen($extra) + 1));
+		}
+	}
 	$zip->close();
 	echo "Built $zipFile\n";
 }
