@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <phrases>
-  <phrase title="option.nytEndDate" version_id="1010170" version_string="1.1.1"><![CDATA[Hide decorations after]]></phrase>
-  <phrase title="option.nytHeaderTitle" version_id="1010170" version_string="1.1.1"><![CDATA[Title on the header picture]]></phrase>
-  <phrase title="option.nytShowGarland" version_id="1010170" version_string="1.1.1"><![CDATA[Show string of lights]]></phrase>
-  <phrase title="option.nytShowHeaderImage" version_id="1010170" version_string="1.1.1"><![CDATA[Show festive header picture]]></phrase>
-  <phrase title="option.nytShowSnow" version_id="1010170" version_string="1.1.1"><![CDATA[Show falling snowflakes]]></phrase>
-  <phrase title="option.nytSnowflakes" version_id="1010170" version_string="1.1.1"><![CDATA[Number of snowflakes]]></phrase>
-  <phrase title="option_explain.nytEndDate" version_id="1010170" version_string="1.1.1"><![CDATA[Date in the form YYYY-MM-DD. After this day the decorations disappear on their own. Leave empty to keep them until you disable the add-on.]]></phrase>
-  <phrase title="option_explain.nytHeaderTitle" version_id="1010170" version_string="1.1.1"><![CDATA[Shown in soft shiny gold over the header picture. Leave empty to hide it.]]></phrase>
-  <phrase title="option_explain.nytShowGarland" version_id="1010170" version_string="1.1.1"><![CDATA[A draped string of twinkling lights under the navigation bar.]]></phrase>
-  <phrase title="option_explain.nytShowHeaderImage" version_id="1010170" version_string="1.1.1"><![CDATA[Replaces the header background with a picture of Christmas lights.]]></phrase>
-  <phrase title="option_explain.nytShowSnow" version_id="1010170" version_string="1.1.1"><![CDATA[Snow is not shown to visitors who asked their device to reduce motion.]]></phrase>
-  <phrase title="option_explain.nytSnowflakes" version_id="1010170" version_string="1.1.1"><![CDATA[For a wide screen. Fewer flakes are used on phones.]]></phrase>
-  <phrase title="option_group.newYearTheme" version_id="1010170" version_string="1.1.1"><![CDATA[New Year theme]]></phrase>
-  <phrase title="option_group_description.newYearTheme" version_id="1010170" version_string="1.1.1"><![CDATA[Festive header picture, twinkling lights and falling snowflakes. Disable the add-on to remove everything at once.]]></phrase>
+  <phrase title="option.nytEndDate" version_id="1010270" version_string="1.1.2"><![CDATA[Hide decorations after]]></phrase>
+  <phrase title="option.nytHeaderTitle" version_id="1010270" version_string="1.1.2"><![CDATA[Title on the header picture]]></phrase>
+  <phrase title="option.nytShowGarland" version_id="1010270" version_string="1.1.2"><![CDATA[Show string of lights]]></phrase>
+  <phrase title="option.nytShowHeaderImage" version_id="1010270" version_string="1.1.2"><![CDATA[Show festive header picture]]></phrase>
+  <phrase title="option.nytShowSnow" version_id="1010270" version_string="1.1.2"><![CDATA[Show falling snowflakes]]></phrase>
+  <phrase title="option.nytSnowflakes" version_id="1010270" version_string="1.1.2"><![CDATA[Number of snowflakes]]></phrase>
+  <phrase title="option_explain.nytEndDate" version_id="1010270" version_string="1.1.2"><![CDATA[Date in the form YYYY-MM-DD. After this day the decorations disappear on their own. Leave empty to keep them until you disable the add-on.]]></phrase>
+  <phrase title="option_explain.nytHeaderTitle" version_id="1010270" version_string="1.1.2"><![CDATA[Shown in soft shiny gold over the header picture. Leave empty to hide it.]]></phrase>
+  <phrase title="option_explain.nytShowGarland" version_id="1010270" version_string="1.1.2"><![CDATA[A draped string of twinkling lights under the navigation bar.]]></phrase>
+  <phrase title="option_explain.nytShowHeaderImage" version_id="1010270" version_string="1.1.2"><![CDATA[Replaces the header background with a picture of Christmas lights.]]></phrase>
+  <phrase title="option_explain.nytShowSnow" version_id="1010270" version_string="1.1.2"><![CDATA[Snow is not shown to visitors who asked their device to reduce motion.]]></phrase>
+  <phrase title="option_explain.nytSnowflakes" version_id="1010270" version_string="1.1.2"><![CDATA[For a wide screen. Fewer flakes are used on phones.]]></phrase>
+  <phrase title="option_group.newYearTheme" version_id="1010270" version_string="1.1.2"><![CDATA[New Year theme]]></phrase>
+  <phrase title="option_group_description.newYearTheme" version_id="1010270" version_string="1.1.2"><![CDATA[Festive header picture, twinkling lights and falling snowflakes. Disable the add-on to remove everything at once.]]></phrase>
 </phrases>

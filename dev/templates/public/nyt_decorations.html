@@ -5,6 +5,7 @@
 	<xf:css src="nyt_header.less" />
 </xf:if>
 <div id="nytRoot" hidden
+	data-header="{{ $xf.options.nytShowHeaderImage ? 1 : 0 }}"
 	data-garland="{{ $xf.options.nytShowGarland ? 1 : 0 }}"
 	data-snow="{{ $xf.options.nytShowSnow ? 1 : 0 }}"
 	data-flakes="{$xf.options.nytSnowflakes}"
@@ -36,6 +37,18 @@
 		html.className += ' nyt-has-title';
 	}
 
+	/* Phone browser bar in midnight blue while the header picture is shown */
+	if (title || root.getAttribute('data-header') === '1') {
+		var metas = document.querySelectorAll('meta[name="theme-color"]');
+		if (!metas.length) {
+			var meta = document.createElement('meta');
+			meta.name = 'theme-color';
+			document.head.appendChild(meta);
+			metas = [meta];
+		}
+		for (var mi = 0; mi < metas.length; mi++) { metas[mi].setAttribute('content', '#03031c'); }
+	}
+
 	/* String of lights */
 	if (d.garland === '1') {
 		var strip = document.createElement('div');
@@ -54,7 +67,7 @@
 			var small = w < 650;
 			var h = strip.clientHeight || 64;
 			var strands = [
-				{ y: 2, sag: small ? 16 : 22, period: small ? 96 : 140, shift: 0, ts: [0.17, 0.39, 0.61, 0.83], cls: 'nyt-wire' },
+				{ y: 2, sag: small ? 14 : 22, period: small ? 88 : 140, shift: 0, ts: [0.17, 0.39, 0.61, 0.83], cls: 'nyt-wire' },
 				{ y: 6, sag: small ? 11 : 15, period: small ? 74 : 104, shift: 0.5, ts: [0.3, 0.7], cls: 'nyt-wire nyt-wire--back' }
 			];
 

@@ -94,8 +94,27 @@
 {
 	.nyt-lights
 	{
-		height: 50px;
-		margin-bottom: -14px;
+		height: 52px;
+		margin-bottom: -16px;
+	}
+
+	.nyt-bulb
+	{
+		&::before
+		{
+			left: -2px;
+			width: 4px;
+			height: 4px;
+		}
+
+		&::after
+		{
+			left: -3.5px;
+			top: 3px;
+			width: 7px;
+			height: 10px;
+			box-shadow: 0 0 2px 1px var(--c), 0 0 7px 2px var(--g);
+		}
 	}
 }
 

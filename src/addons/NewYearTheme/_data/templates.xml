@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="public" title="nyt_decorations" version_id="1010170" version_string="1.1.1"><![CDATA[<xf:set var="$nytActive" value="{{ !$xf.options.nytEndDate OR $xf.options.nytEndDate >= date($xf.time, 'Y-m-d') }}" />
+  <template type="public" title="nyt_decorations" version_id="1010270" version_string="1.1.2"><![CDATA[<xf:set var="$nytActive" value="{{ !$xf.options.nytEndDate OR $xf.options.nytEndDate >= date($xf.time, 'Y-m-d') }}" />
 <xf:if is="$nytActive AND ($xf.options.nytShowHeaderImage OR $xf.options.nytShowGarland OR $xf.options.nytShowSnow)">
 <xf:css src="nyt_theme.less" />
 <xf:if is="$xf.options.nytShowHeaderImage">
 	<xf:css src="nyt_header.less" />
 </xf:if>
 <div id="nytRoot" hidden
+	data-header="{{ $xf.options.nytShowHeaderImage ? 1 : 0 }}"
 	data-garland="{{ $xf.options.nytShowGarland ? 1 : 0 }}"
 	data-snow="{{ $xf.options.nytShowSnow ? 1 : 0 }}"
 	data-flakes="{$xf.options.nytSnowflakes}"
@@ -38,6 +39,18 @@
 		html.className += ' nyt-has-title';
 	}
 
+	/* Phone browser bar in midnight blue while the header picture is shown */
+	if (title || root.getAttribute('data-header') === '1') {
+		var metas = document.querySelectorAll('meta[name="theme-color"]');
+		if (!metas.length) {
+			var meta = document.createElement('meta');
+			meta.name = 'theme-color';
+			document.head.appendChild(meta);
+			metas = [meta];
+		}
+		for (var mi = 0; mi < metas.length; mi++) { metas[mi].setAttribute('content', '#03031c'); }
+	}
+
 	/* String of lights */
 	if (d.garland === '1') {
 		var strip = document.createElement('div');
@@ -56,7 +69,7 @@
 			var small = w < 650;
 			var h = strip.clientHeight || 64;
 			var strands = [
-				{ y: 2, sag: small ? 16 : 22, period: small ? 96 : 140, shift: 0, ts: [0.17, 0.39, 0.61, 0.83], cls: 'nyt-wire' },
+				{ y: 2, sag: small ? 14 : 22, period: small ? 88 : 140, shift: 0, ts: [0.17, 0.39, 0.61, 0.83], cls: 'nyt-wire' },
 				{ y: 6, sag: small ? 11 : 15, period: small ? 74 : 104, shift: 0.5, ts: [0.3, 0.7], cls: 'nyt-wire nyt-wire--back' }
 			];
 
@@ -197,7 +210,7 @@
 </script>
 </xf:if>
 ]]></template>
-  <template type="public" title="nyt_header.less" version_id="1010170" version_string="1.1.1"><![CDATA[// New Year theme: festive header picture
+  <template type="public" title="nyt_header.less" version_id="1010270" version_string="1.1.2"><![CDATA[// New Year theme: festive header picture
 .p-header
 {
 	background-color: #03031c;
@@ -213,6 +226,9 @@
 	.p-header
 	{
 		min-height: 0;
+		background-size: auto 100%;
+		background-position: 30% top;
+		box-shadow: inset 0 -18px 18px -14px rgba(0, 0, 0, .6);
 	}
 }
 
@@ -285,8 +301,11 @@ html.nyt-has-title .p-header
 		position: static;
 		transform: none;
 		max-width: none;
-		margin: 2px 0 8px;
-		font-size: 20px;
+		margin: 0;
+		padding: 2px 12px 12px;
+		font-size: 22px;
+		line-height: 1.2;
+		letter-spacing: .02em;
 		text-align: center;
 	}
 }
@@ -296,6 +315,14 @@ html.nyt-has-title .p-header
 	.nyt-title
 	{
 		animation: none;
+	}
+}
+
+@media (max-width: 380px)
+{
+	.nyt-title
+	{
+		font-size: 19px;
 	}
 }
 
@@ -309,7 +336,7 @@ html.nyt-off .p-header
 	background-image: none;
 }
 ]]></template>
-  <template type="public" title="nyt_theme.less" version_id="1010170" version_string="1.1.1"><![CDATA[// New Year theme. Works on top of any style; nothing here changes the style itself.
+  <template type="public" title="nyt_theme.less" version_id="1010270" version_string="1.1.2"><![CDATA[// New Year theme. Works on top of any style; nothing here changes the style itself.
 
 // String of lights under the navigation bar
 .nyt-lights
@@ -405,8 +432,27 @@ html.nyt-off .p-header
 {
 	.nyt-lights
 	{
-		height: 50px;
-		margin-bottom: -14px;
+		height: 52px;
+		margin-bottom: -16px;
+	}
+
+	.nyt-bulb
+	{
+		&::before
+		{
+			left: -2px;
+			width: 4px;
+			height: 4px;
+		}
+
+		&::after
+		{
+			left: -3.5px;
+			top: 3px;
+			width: 7px;
+			height: 10px;
+			box-shadow: 0 0 2px 1px var(--c), 0 0 7px 2px var(--g);
+		}
 	}
 }
 
