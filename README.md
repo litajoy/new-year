@@ -25,6 +25,7 @@ The header picture is a seamless strip made from a stock image (Freepik, "realis
 | Option | Default |
 | --- | --- |
 | Show festive header picture | on |
+| Show the golden forum logo (full on computers, emblem on phones) | on |
 | Title on the header picture | Форум по Лечебному Голоданию |
 | Hide the forum logo | on |
 | Show string of lights | on |

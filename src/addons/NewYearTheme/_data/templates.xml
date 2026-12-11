@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="public" title="nyt_decorations" version_id="1010370" version_string="1.1.3"><![CDATA[<xf:set var="$nytActive" value="{{ !$xf.options.nytEndDate OR $xf.options.nytEndDate >= date($xf.time, 'Y-m-d') }}" />
+  <template type="public" title="nyt_decorations" version_id="1020070" version_string="1.2.0"><![CDATA[<xf:set var="$nytActive" value="{{ !$xf.options.nytEndDate OR $xf.options.nytEndDate >= date($xf.time, 'Y-m-d') }}" />
 <xf:if is="$nytActive AND ($xf.options.nytShowHeaderImage OR $xf.options.nytShowGarland OR $xf.options.nytShowSnow)">
 <xf:css src="nyt_theme.less" />
 <xf:if is="$xf.options.nytShowHeaderImage">
@@ -14,7 +14,14 @@
 	data-garland="{{ $xf.options.nytShowGarland ? 1 : 0 }}"
 	data-snow="{{ $xf.options.nytShowSnow ? 1 : 0 }}"
 	data-flakes="{$xf.options.nytSnowflakes}"
-	data-until="{$xf.options.nytEndDate}"><xf:if is="$xf.options.nytShowHeaderImage AND $xf.options.nytHeaderTitle"><div class="nyt-title">{$xf.options.nytHeaderTitle}</div></xf:if></div>
+	data-until="{$xf.options.nytEndDate}"><xf:if is="$xf.options.nytShowHeaderImage AND $xf.options.nytShowLogoArt">
+		<a class="nyt-headerart nyt-logo" href="{{ link('index') }}"><picture>
+			<source media="(max-width: 650px)" srcset="{{ base_url('styles/newyeartheme/logo-mark.png') }}" />
+			<img src="{{ base_url('styles/newyeartheme/logo-full.png') }}" alt="{$xf.options.nytHeaderTitle}" width="581" height="340" />
+		</picture></a>
+	<xf:elseif is="$xf.options.nytShowHeaderImage AND $xf.options.nytHeaderTitle" />
+		<div class="nyt-headerart nyt-title">{$xf.options.nytHeaderTitle}</div>
+	</xf:if></div>
 <script>
 (function () {
 	var root = document.getElementById('nytRoot');
@@ -35,11 +42,11 @@
 	var SVGNS = 'http://www.w3.org/2000/svg';
 
 	/* Gold title on the header */
-	var title = root.querySelector('.nyt-title');
+	var title = root.querySelector('.nyt-headerart');
 	var header = document.querySelector('.p-header');
 	if (title && header) {
 		header.appendChild(title);
-		html.className += ' nyt-has-title';
+		html.className += title.className.indexOf('nyt-logo') >= 0 ? ' nyt-has-logo' : ' nyt-has-title';
 	}
 
 	/* Phone browser bar in midnight blue while the header picture is shown */
@@ -213,7 +220,7 @@
 </script>
 </xf:if>
 ]]></template>
-  <template type="public" title="nyt_header.less" version_id="1010370" version_string="1.1.3"><![CDATA[// New Year theme: festive header picture
+  <template type="public" title="nyt_header.less" version_id="1020070" version_string="1.2.0"><![CDATA[// New Year theme: festive header picture
 .p-header
 {
 	background-color: #03031c;
@@ -247,7 +254,8 @@
 }
 
 // Gold title over the header picture
-html.nyt-has-title .p-header
+html.nyt-has-title .p-header,
+html.nyt-has-logo .p-header
 {
 	position: relative;
 }
@@ -329,6 +337,64 @@ html.nyt-has-title .p-header
 	}
 }
 
+// Golden logo over the header picture
+html.nyt-has-logo .p-header
+{
+	min-height: 190px;
+}
+
+.nyt-logo
+{
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	display: block;
+	padding: 6px 60px;
+	line-height: 0;
+	background: radial-gradient(closest-side, rgba(3, 3, 28, .8), rgba(3, 3, 28, .45) 60%, rgba(3, 3, 28, 0));
+
+	img
+	{
+		display: block;
+		width: auto;
+		height: 172px;
+		filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .55));
+	}
+}
+
+@media (max-width: 900px)
+{
+	html.nyt-has-logo .p-header
+	{
+		min-height: 160px;
+	}
+
+	.nyt-logo img
+	{
+		height: 142px;
+	}
+}
+
+@media (max-width: 650px)
+{
+	html.nyt-has-logo .p-header
+	{
+		min-height: 96px;
+	}
+
+	.nyt-logo
+	{
+		padding: 4px 30px;
+
+		img
+		{
+			height: 78px;
+		}
+	}
+}
+
+html.nyt-off .nyt-logo,
 html.nyt-off .nyt-title
 {
 	display: none;
@@ -339,7 +405,7 @@ html.nyt-off .p-header
 	background-image: none;
 }
 ]]></template>
-  <template type="public" title="nyt_hide_logo.less" version_id="1010370" version_string="1.1.3"><![CDATA[// New Year theme: hide the usual logo so only the gold title shows
+  <template type="public" title="nyt_hide_logo.less" version_id="1020070" version_string="1.2.0"><![CDATA[// New Year theme: hide the usual logo so only the gold title shows
 .p-header-logo,
 .p-nav-smallLogo
 {
@@ -395,7 +461,7 @@ html.nyt-off .p-nav-smallLogo
 	display: revert !important;
 }
 ]]></template>
-  <template type="public" title="nyt_theme.less" version_id="1010370" version_string="1.1.3"><![CDATA[// New Year theme. Works on top of any style; nothing here changes the style itself.
+  <template type="public" title="nyt_theme.less" version_id="1020070" version_string="1.2.0"><![CDATA[// New Year theme. Works on top of any style; nothing here changes the style itself.
 
 // String of lights under the navigation bar
 .nyt-lights

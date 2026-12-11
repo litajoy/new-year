@@ -12,7 +12,14 @@
 	data-garland="{{ $xf.options.nytShowGarland ? 1 : 0 }}"
 	data-snow="{{ $xf.options.nytShowSnow ? 1 : 0 }}"
 	data-flakes="{$xf.options.nytSnowflakes}"
-	data-until="{$xf.options.nytEndDate}"><xf:if is="$xf.options.nytShowHeaderImage AND $xf.options.nytHeaderTitle"><div class="nyt-title">{$xf.options.nytHeaderTitle}</div></xf:if></div>
+	data-until="{$xf.options.nytEndDate}"><xf:if is="$xf.options.nytShowHeaderImage AND $xf.options.nytShowLogoArt">
+		<a class="nyt-headerart nyt-logo" href="{{ link('index') }}"><picture>
+			<source media="(max-width: 650px)" srcset="{{ base_url('styles/newyeartheme/logo-mark.png') }}" />
+			<img src="{{ base_url('styles/newyeartheme/logo-full.png') }}" alt="{$xf.options.nytHeaderTitle}" width="581" height="340" />
+		</picture></a>
+	<xf:elseif is="$xf.options.nytShowHeaderImage AND $xf.options.nytHeaderTitle" />
+		<div class="nyt-headerart nyt-title">{$xf.options.nytHeaderTitle}</div>
+	</xf:if></div>
 <script>
 (function () {
 	var root = document.getElementById('nytRoot');
@@ -33,11 +40,11 @@
 	var SVGNS = 'http://www.w3.org/2000/svg';
 
 	/* Gold title on the header */
-	var title = root.querySelector('.nyt-title');
+	var title = root.querySelector('.nyt-headerart');
 	var header = document.querySelector('.p-header');
 	if (title && header) {
 		header.appendChild(title);
-		html.className += ' nyt-has-title';
+		html.className += title.className.indexOf('nyt-logo') >= 0 ? ' nyt-has-logo' : ' nyt-has-title';
 	}
 
 	/* Phone browser bar in midnight blue while the header picture is shown */
