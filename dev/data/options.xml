@@ -8,6 +8,10 @@
     <default_value>Форум по Лечебному Голоданию</default_value>
     <relation group_id="newYearTheme" display_order="15"/>
   </option>
+  <option option_id="nytHideLogo" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="newYearTheme" display_order="17"/>
+  </option>
   <option option_id="nytShowGarland" edit_format="onoff" data_type="boolean" advanced="0">
     <default_value>1</default_value>
     <relation group_id="newYearTheme" display_order="20"/>

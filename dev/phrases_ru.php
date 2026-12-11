@@ -6,6 +6,8 @@ return [
 	'option_explain.nytShowHeaderImage' => 'Заменяет фон шапки форума картинкой с гирляндами.',
 	'option.nytHeaderTitle' => 'Заголовок на картинке шапки',
 	'option_explain.nytHeaderTitle' => 'Показывается мягким блестящим золотом поверх картинки в шапке. Оставьте пустым, чтобы скрыть.',
+	'option.nytHideLogo' => 'Скрыть логотип форума',
+	'option_explain.nytHideLogo' => 'Скрывает обычный логотип, пока включено оформление, чтобы в шапке был только золотой заголовок.',
 	'option.nytShowGarland' => 'Показывать гирлянду',
 	'option_explain.nytShowGarland' => 'Мерцающая гирлянда под панелью навигации.',
 	'option.nytShowSnow' => 'Показывать падающие снежинки',

@@ -6,6 +6,8 @@ return [
 	'option_explain.nytShowHeaderImage' => 'Replaces the header background with a picture of Christmas lights.',
 	'option.nytHeaderTitle' => 'Title on the header picture',
 	'option_explain.nytHeaderTitle' => 'Shown in soft shiny gold over the header picture. Leave empty to hide it.',
+	'option.nytHideLogo' => 'Hide the forum logo',
+	'option_explain.nytHideLogo' => 'Hides your usual logo while the decorations are on, so only the gold title shows in the header.',
 	'option.nytShowGarland' => 'Show string of lights',
 	'option_explain.nytShowGarland' => 'A draped string of twinkling lights under the navigation bar.',
 	'option.nytShowSnow' => 'Show falling snowflakes',

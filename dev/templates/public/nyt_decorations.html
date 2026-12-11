@@ -4,6 +4,9 @@
 <xf:if is="$xf.options.nytShowHeaderImage">
 	<xf:css src="nyt_header.less" />
 </xf:if>
+<xf:if is="$xf.options.nytHideLogo">
+	<xf:css src="nyt_hide_logo.less" />
+</xf:if>
 <div id="nytRoot" hidden
 	data-header="{{ $xf.options.nytShowHeaderImage ? 1 : 0 }}"
 	data-garland="{{ $xf.options.nytShowGarland ? 1 : 0 }}"

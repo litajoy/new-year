@@ -1,0 +1,55 @@
+// New Year theme: hide the usual logo so only the gold title shows
+.p-header-logo,
+.p-nav-smallLogo
+{
+	display: none !important;
+}
+
+.nyt-title
+{
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	right: auto;
+	transform: translate(-50%, -50%);
+	max-width: 92%;
+	padding: 0;
+	text-align: center;
+	white-space: nowrap;
+}
+
+@media (max-width: 900px)
+{
+	.nyt-title
+	{
+		white-space: normal;
+		width: 92%;
+	}
+}
+
+@media (max-width: 650px)
+{
+	.p-header
+	{
+		min-height: 88px;
+	}
+
+	.nyt-title
+	{
+		font-size: 24px;
+	}
+}
+
+@media (max-width: 380px)
+{
+	.nyt-title
+	{
+		font-size: 21px;
+	}
+}
+
+html.nyt-off .p-header-logo,
+html.nyt-off .p-nav-smallLogo
+{
+	display: revert !important;
+}

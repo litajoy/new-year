@@ -26,6 +26,7 @@ The header picture is a seamless strip made from a stock image (Freepik, "realis
 | --- | --- |
 | Show festive header picture | on |
 | Title on the header picture | Форум по Лечебному Голоданию |
+| Hide the forum logo | on |
 | Show string of lights | on |
 | Show falling snowflakes | on |
 | Number of snowflakes | 60 |
