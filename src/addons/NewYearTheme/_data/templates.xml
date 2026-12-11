@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="public" title="nyt_decorations" version_id="1020070" version_string="1.2.0"><![CDATA[<xf:set var="$nytActive" value="{{ !$xf.options.nytEndDate OR $xf.options.nytEndDate >= date($xf.time, 'Y-m-d') }}" />
+  <template type="public" title="nyt_decorations" version_id="1020170" version_string="1.2.1"><![CDATA[<xf:set var="$nytActive" value="{{ !$xf.options.nytEndDate OR $xf.options.nytEndDate >= date($xf.time, 'Y-m-d') }}" />
 <xf:if is="$nytActive AND ($xf.options.nytShowHeaderImage OR $xf.options.nytShowGarland OR $xf.options.nytShowSnow)">
 <xf:css src="nyt_theme.less" />
 <xf:if is="$xf.options.nytShowHeaderImage">
@@ -220,7 +220,7 @@
 </script>
 </xf:if>
 ]]></template>
-  <template type="public" title="nyt_header.less" version_id="1020070" version_string="1.2.0"><![CDATA[// New Year theme: festive header picture
+  <template type="public" title="nyt_header.less" version_id="1020170" version_string="1.2.1"><![CDATA[// New Year theme: festive header picture
 .p-header
 {
 	background-color: #03031c;
@@ -385,7 +385,9 @@ html.nyt-has-logo .p-header
 
 	.nyt-logo
 	{
-		padding: 4px 30px;
+		left: 0;
+		transform: translateY(-50%);
+		padding: 4px 24px 4px 12px;
 
 		img
 		{
@@ -405,7 +407,7 @@ html.nyt-off .p-header
 	background-image: none;
 }
 ]]></template>
-  <template type="public" title="nyt_hide_logo.less" version_id="1020070" version_string="1.2.0"><![CDATA[// New Year theme: hide the usual logo so only the gold title shows
+  <template type="public" title="nyt_hide_logo.less" version_id="1020170" version_string="1.2.1"><![CDATA[// New Year theme: hide the usual logo so only the gold title shows
 .p-header-logo,
 .p-nav-smallLogo
 {
@@ -461,7 +463,7 @@ html.nyt-off .p-nav-smallLogo
 	display: revert !important;
 }
 ]]></template>
-  <template type="public" title="nyt_theme.less" version_id="1020070" version_string="1.2.0"><![CDATA[// New Year theme. Works on top of any style; nothing here changes the style itself.
+  <template type="public" title="nyt_theme.less" version_id="1020170" version_string="1.2.1"><![CDATA[// New Year theme. Works on top of any style; nothing here changes the style itself.
 
 // String of lights under the navigation bar
 .nyt-lights
