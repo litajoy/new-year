@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <language title="Русский" language_code="ru-RU" text_direction="LTR" export_version="2">
-  <phrase title="option.nytEndDate" addon_id="NewYearTheme" version_id="1020170" version_string="1.2.1"><![CDATA[Скрыть оформление после]]></phrase>
-  <phrase title="option.nytHeaderTitle" addon_id="NewYearTheme" version_id="1020170" version_string="1.2.1"><![CDATA[Золотой заголовок (если логотип выключен)]]></phrase>
-  <phrase title="option.nytHideLogo" addon_id="NewYearTheme" version_id="1020170" version_string="1.2.1"><![CDATA[Скрыть логотип форума]]></phrase>
-  <phrase title="option.nytShowGarland" addon_id="NewYearTheme" version_id="1020170" version_string="1.2.1"><![CDATA[Показывать гирлянду]]></phrase>
-  <phrase title="option.nytShowHeaderImage" addon_id="NewYearTheme" version_id="1020170" version_string="1.2.1"><![CDATA[Праздничная картинка в шапке]]></phrase>
-  <phrase title="option.nytShowLogoArt" addon_id="NewYearTheme" version_id="1020170" version_string="1.2.1"><![CDATA[Золотой логотип на картинке шапки]]></phrase>
-  <phrase title="option.nytShowSnow" addon_id="NewYearTheme" version_id="1020170" version_string="1.2.1"><![CDATA[Показывать падающие снежинки]]></phrase>
-  <phrase title="option.nytSnowflakes" addon_id="NewYearTheme" version_id="1020170" version_string="1.2.1"><![CDATA[Количество снежинок]]></phrase>
-  <phrase title="option_explain.nytEndDate" addon_id="NewYearTheme" version_id="1020170" version_string="1.2.1"><![CDATA[Дата в формате ГГГГ-ММ-ДД. После этого дня оформление исчезнет само. Оставьте пустым, чтобы оставить его до отключения дополнения.]]></phrase>
-  <phrase title="option_explain.nytHeaderTitle" addon_id="NewYearTheme" version_id="1020170" version_string="1.2.1"><![CDATA[Показывается мягким блестящим золотом поверх картинки, когда логотип выключен. Также служит описанием логотипа для программ чтения с экрана.]]></phrase>
-  <phrase title="option_explain.nytHideLogo" addon_id="NewYearTheme" version_id="1020170" version_string="1.2.1"><![CDATA[Скрывает обычный логотип, пока включено оформление, чтобы в шапке был только золотой заголовок.]]></phrase>
-  <phrase title="option_explain.nytShowGarland" addon_id="NewYearTheme" version_id="1020170" version_string="1.2.1"><![CDATA[Мерцающая гирлянда под панелью навигации.]]></phrase>
-  <phrase title="option_explain.nytShowHeaderImage" addon_id="NewYearTheme" version_id="1020170" version_string="1.2.1"><![CDATA[Заменяет фон шапки форума картинкой с гирляндами.]]></phrase>
-  <phrase title="option_explain.nytShowLogoArt" addon_id="NewYearTheme" version_id="1020170" version_string="1.2.1"><![CDATA[На компьютерах — полный логотип, на телефонах — только эмблема. По нажатию открывается главная страница. Если выключено, вместо логотипа показывается золотой заголовок.]]></phrase>
-  <phrase title="option_explain.nytShowSnow" addon_id="NewYearTheme" version_id="1020170" version_string="1.2.1"><![CDATA[Снег не показывается тем, кто включил на устройстве «уменьшение движения».]]></phrase>
-  <phrase title="option_explain.nytSnowflakes" addon_id="NewYearTheme" version_id="1020170" version_string="1.2.1"><![CDATA[Для широкого экрана. На телефонах снежинок меньше.]]></phrase>
-  <phrase title="option_group.newYearTheme" addon_id="NewYearTheme" version_id="1020170" version_string="1.2.1"><![CDATA[Новогоднее оформление]]></phrase>
-  <phrase title="option_group_description.newYearTheme" addon_id="NewYearTheme" version_id="1020170" version_string="1.2.1"><![CDATA[Праздничная картинка в шапке, мерцающая гирлянда и падающие снежинки. Отключите дополнение, чтобы убрать всё сразу.]]></phrase>
+  <phrase title="option.nytEndDate" addon_id="NewYearTheme" version_id="1020270" version_string="1.2.2"><![CDATA[Скрыть оформление после]]></phrase>
+  <phrase title="option.nytHeaderTitle" addon_id="NewYearTheme" version_id="1020270" version_string="1.2.2"><![CDATA[Золотой заголовок (если логотип выключен)]]></phrase>
+  <phrase title="option.nytHideLogo" addon_id="NewYearTheme" version_id="1020270" version_string="1.2.2"><![CDATA[Скрыть логотип форума]]></phrase>
+  <phrase title="option.nytShowGarland" addon_id="NewYearTheme" version_id="1020270" version_string="1.2.2"><![CDATA[Показывать гирлянду]]></phrase>
+  <phrase title="option.nytShowHeaderImage" addon_id="NewYearTheme" version_id="1020270" version_string="1.2.2"><![CDATA[Праздничная картинка в шапке]]></phrase>
+  <phrase title="option.nytShowLogoArt" addon_id="NewYearTheme" version_id="1020270" version_string="1.2.2"><![CDATA[Золотой логотип на картинке шапки]]></phrase>
+  <phrase title="option.nytShowSnow" addon_id="NewYearTheme" version_id="1020270" version_string="1.2.2"><![CDATA[Показывать падающие снежинки]]></phrase>
+  <phrase title="option.nytSnowflakes" addon_id="NewYearTheme" version_id="1020270" version_string="1.2.2"><![CDATA[Количество снежинок]]></phrase>
+  <phrase title="option_explain.nytEndDate" addon_id="NewYearTheme" version_id="1020270" version_string="1.2.2"><![CDATA[Дата в формате ГГГГ-ММ-ДД. После этого дня оформление исчезнет само. Оставьте пустым, чтобы оставить его до отключения дополнения.]]></phrase>
+  <phrase title="option_explain.nytHeaderTitle" addon_id="NewYearTheme" version_id="1020270" version_string="1.2.2"><![CDATA[Показывается мягким блестящим золотом поверх картинки, когда логотип выключен. Также служит описанием логотипа для программ чтения с экрана.]]></phrase>
+  <phrase title="option_explain.nytHideLogo" addon_id="NewYearTheme" version_id="1020270" version_string="1.2.2"><![CDATA[Скрывает обычный логотип, пока включено оформление, чтобы в шапке был только золотой заголовок.]]></phrase>
+  <phrase title="option_explain.nytShowGarland" addon_id="NewYearTheme" version_id="1020270" version_string="1.2.2"><![CDATA[Мерцающая гирлянда под панелью навигации.]]></phrase>
+  <phrase title="option_explain.nytShowHeaderImage" addon_id="NewYearTheme" version_id="1020270" version_string="1.2.2"><![CDATA[Заменяет фон шапки форума картинкой с гирляндами.]]></phrase>
+  <phrase title="option_explain.nytShowLogoArt" addon_id="NewYearTheme" version_id="1020270" version_string="1.2.2"><![CDATA[На компьютерах — полный логотип, на телефонах — только эмблема. По нажатию открывается главная страница. Если выключено, вместо логотипа показывается золотой заголовок.]]></phrase>
+  <phrase title="option_explain.nytShowSnow" addon_id="NewYearTheme" version_id="1020270" version_string="1.2.2"><![CDATA[Снег не показывается тем, кто включил на устройстве «уменьшение движения».]]></phrase>
+  <phrase title="option_explain.nytSnowflakes" addon_id="NewYearTheme" version_id="1020270" version_string="1.2.2"><![CDATA[Для широкого экрана. На телефонах снежинок меньше.]]></phrase>
+  <phrase title="option_group.newYearTheme" addon_id="NewYearTheme" version_id="1020270" version_string="1.2.2"><![CDATA[Новогоднее оформление]]></phrase>
+  <phrase title="option_group_description.newYearTheme" addon_id="NewYearTheme" version_id="1020270" version_string="1.2.2"><![CDATA[Праздничная картинка в шапке, мерцающая гирлянда и падающие снежинки. Отключите дополнение, чтобы убрать всё сразу.]]></phrase>
 </language>
